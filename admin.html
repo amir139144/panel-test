@@ -1,0 +1,3754 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پنل یکپارچه مدیریت امتحانات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-soft: #64748b;
+    --navy: #1e3a5f;
+    --navy-dark: #142842;
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+    --primary-soft: #eff6ff;
+    --primary-border: #bfdbfe;
+    --success: #15803d;
+    --success-bg: #f0fdf4;
+    --success-border: #bbf7d0;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --warn-border: #fde68a;
+    --danger: #b91c1c;
+    --danger-bg: #fef2f2;
+    --danger-border: #fecaca;
+    --teal: #0f766e;
+    --teal-bg: #f0fdfa;
+    --teal-border: #99f6e4;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 8px 26px rgba(15, 23, 42, 0.12);
+    --font-ui: 'Vazirmatn', Tahoma, "Segoe UI", Arial, sans-serif;
+    --font-paper: 'Vazirmatn', Tahoma, "Segoe UI", Arial, sans-serif;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  #app {
+    min-height: 100vh;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  button, input, select {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  .ltr-token {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+  }
+
+  /* ==================== BUTTONS ==================== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+    white-space: nowrap;
+    line-height: 1.25;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-navy:hover:not(:disabled) { background: var(--navy-dark); }
+
+  .btn-docx { background: var(--teal); color: #fff; }
+  .btn-docx:hover:not(:disabled) { background: #115e59; }
+
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+  .btn-secondary:hover:not(:disabled) { background: var(--surface-alt); border-color: #94a3b8; }
+
+  .btn-soft {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+  .btn-soft:hover:not(:disabled) { background: #dbeafe; }
+
+  .btn-teal-soft {
+    background: var(--teal-bg);
+    color: var(--teal);
+    border-color: var(--teal-border);
+  }
+  .btn-teal-soft:hover:not(:disabled) { background: #ccfbf1; }
+
+  .btn-danger-outline {
+    background: var(--surface);
+    color: var(--danger);
+    border-color: var(--danger-border);
+  }
+  .btn-danger-outline:hover:not(:disabled) { background: var(--danger-bg); }
+
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-danger:hover:not(:disabled) { background: #991b1b; }
+
+  .btn-header-ghost {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+  .btn-header-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.22); }
+
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
+  .btn-sm svg { width: 14px; height: 14px; }
+
+  /* ==================== LOGIN VIEW ==================== */
+  .login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 14px;
+    background: radial-gradient(circle at top right, #e2ebf6 0%, #f4f6f9 55%, #edf1f7 100%);
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+
+  .login-head {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    color: #fff;
+    padding: 24px 22px 20px;
+    text-align: center;
+  }
+
+  .login-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .login-head h1 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .login-head p {
+    margin: 0;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .login-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .field input,
+  .field select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .field input:focus,
+  .field select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.13);
+  }
+
+  .input-ltr {
+    direction: ltr;
+    text-align: left;
+  }
+
+  .pw-wrap {
+    position: relative;
+  }
+
+  .pw-wrap input {
+    padding-right: 44px;
+  }
+
+  .pw-toggle {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    color: var(--text-soft);
+    cursor: pointer;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pw-toggle:hover { background: #f1f5f9; color: var(--text); }
+
+  .alert-box {
+    display: none;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .alert-box.visible { display: block; }
+  .alert-error { background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger); }
+  .alert-info { background: var(--primary-soft); border: 1px solid var(--primary-border); color: var(--primary); }
+
+  .login-note {
+    font-size: 11.5px;
+    color: var(--text-soft);
+    text-align: center;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ==================== DASHBOARD HEADER ==================== */
+  .app-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+  }
+
+  .app-header-inner {
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+  }
+
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .brand-subtitle {
+    margin: 0;
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .header-right-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .admin-email-pill {
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 5px 11px;
+    border-radius: 999px;
+    color: #fff;
+    direction: ltr;
+    max-width: 240px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ==================== MAIN CONTENT ==================== */
+  .container {
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 18px 20px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-soft);
+  }
+
+  .stat-value {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .filter-bar {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    background: #fafbfd;
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) 170px 180px auto;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .filter-bar input,
+  .filter-bar select {
+    width: 100%;
+    padding: 8px 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    outline: none;
+  }
+
+  .filter-bar input:focus,
+  .filter-bar select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+  }
+
+  /* Table (Desktop) */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .exams-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 880px;
+  }
+
+  .exams-table th,
+  .exams-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+    vertical-align: middle;
+    font-size: 13px;
+  }
+
+  .exams-table th {
+    background: #f1f5f9;
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 12.2px;
+    white-space: nowrap;
+  }
+
+  .exams-table tbody tr:hover {
+    background: #f8fafc;
+  }
+
+  .exams-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .row-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 6px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 11.8px;
+    font-weight: 800;
+  }
+
+  .subject-cell {
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .filename-sub {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-soft);
+    margin-top: 2px;
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    direction: ltr;
+    text-align: right;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge-grade { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
+  .badge-ok { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+  .badge-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+
+  .actions-cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+
+  /* Mobile Card List (hidden on desktop) */
+  .mobile-exam-list {
+    display: none;
+    padding: 12px;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .m-exam-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .m-exam-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .m-exam-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0;
+  }
+
+  .m-exam-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .m-chip {
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  .m-exam-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding-top: 6px;
+    border-top: 1px solid #f1f5f9;
+  }
+  .m-exam-actions .btn { min-height: 38px; width: 100%; }
+
+  /* State Placeholders */
+  .state-box {
+    padding: 44px 18px;
+    text-align: center;
+    color: var(--text-muted);
+  }
+  .state-box h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .state-box p {
+    margin: 0;
+    font-size: 13px;
+  }
+
+  .spinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid #e2e8f0;
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+    margin: 0 auto 10px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ==================== MODALS ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 430px;
+    max-height: calc(100vh - 28px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 22px 55px rgba(15, 23, 42, 0.28);
+  }
+
+  .modal.modal-preview {
+    max-width: 920px;
+    height: calc(100vh - 30px);
+  }
+
+  .modal-head {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: #fafbfd;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .modal-head-title {
+    font-weight: 800;
+    font-size: 14.5px;
+    color: var(--navy);
+  }
+
+  .modal-head-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .modal-close-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text-muted);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-close-btn:hover { background: #e2e8f0; color: var(--text); }
+
+  .modal-body {
+    padding: 16px;
+    overflow-y: auto;
+    color: var(--text-muted);
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+
+  .modal-body.preview-stage {
+    flex: 1 1 auto;
+    background: #d8e0eb;
+    padding: 16px 12px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .modal-foot {
+    padding: 12px 16px;
+    background: var(--surface-alt);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .preview-page-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .preview-page-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #334155;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.5);
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+
+  .a4-scale-box {
+    position: relative;
+    overflow: visible;
+  }
+
+  .a4-scale-box > .a4-page {
+    transform-origin: top right;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.22);
+    border-radius: 1px;
+  }
+
+  /* ==================== EXACT A4 EXAM PAPER ==================== */
+  .a4-page {
+    width: 210mm;
+    height: 296.5mm;
+    padding: 10mm;
+    box-sizing: border-box;
+    background: #ffffff;
+    color: #000000;
+    font-family: var(--font-paper);
+    direction: rtl;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    line-height: 1.4;
+  }
+
+  .exam-header-frame {
+    flex: 0 0 auto;
+    width: 100%;
+    border: 3.5px double #000000;
+    border-bottom: 1.2px solid #000000;
+    background: #fff;
+  }
+
+  .exam-header-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    direction: rtl;
+    font-size: 9pt;
+    color: #000;
+  }
+
+  .exam-header-table td {
+    border-left: 0.75pt solid #000;
+    border-bottom: 0.75pt solid #000;
+    padding: 0.8mm 1.6mm;
+    vertical-align: middle;
+    word-break: break-word;
+    line-height: 1.28;
+    height: 6.7mm;
+  }
+
+  .exam-header-table tr:first-child td { height: 7.6mm; }
+  .exam-header-table tr:last-child td { border-bottom: none; height: 6.5mm; }
+  .exam-header-table td.no-bl { border-left: none; }
+  .exam-header-table td.sep-double { border-left: 3px double #000; }
+  .exam-header-table td.sep-thick { border-left: 1.5pt solid #000; }
+  .exam-header-table td.cell-center { text-align: center; }
+  .exam-header-table td.cell-right { text-align: right; }
+  .exam-header-table td.cell-bold { font-weight: 700; }
+  .exam-header-table td.cell-nowrap { white-space: nowrap; }
+
+  .hdr-label { font-weight: 400; white-space: nowrap; }
+  .hdr-school-sub { font-weight: 700; font-size: 8.6pt; white-space: nowrap; }
+  .hdr-org-title { font-weight: 700; font-size: 8.5pt; text-align: center; }
+  .hdr-besme { font-size: 9.2pt; font-weight: 600; text-align: center; }
+  .hdr-stamp { font-size: 8.5pt; color: #000; text-align: center; }
+  .hdr-page-info { font-size: 9.5pt; font-weight: 700; text-align: center; white-space: nowrap; }
+  .hdr-value-inline { font-weight: 700; margin-right: 1.2mm; }
+  .hdr-score-cell { font-size: 8.8pt; text-align: right; vertical-align: middle; white-space: nowrap; padding: 0.9mm 2mm !important; }
+
+  .exam-body-wrap { flex: 1 1 auto; min-height: 0; width: 100%; overflow: hidden; }
+
+  .exam-q-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    direction: rtl;
+    margin: 0;
+    border-right: 1.2pt solid #000;
+    border-left: 1.2pt solid #000;
+    border-bottom: 1.2pt solid #000;
+    border-top: none;
+    color: #000;
+  }
+  .exam-q-table col.col-num { width: 12mm; }
+  .exam-q-table col.col-q { width: auto; }
+  .exam-q-table col.col-score { width: 16mm; }
+
+  .exam-q-table thead th {
+    border-bottom: 1.2pt solid #000;
+    border-left: 0.75pt solid #000;
+    padding: 1.4mm 1mm;
+    font-size: 9.5pt;
+    font-weight: 700;
+    text-align: center;
+    vertical-align: middle;
+    height: 7.4mm;
+    background: #fff;
+  }
+  .exam-q-table thead th:last-child { border-left: none; }
+
+  .exam-q-table tbody td {
+    border-bottom: 0.75pt solid #000;
+    border-left: 0.75pt solid #000;
+    vertical-align: top;
+    font-size: 9.6pt;
+    color: #000;
+  }
+  .exam-q-table tbody td:last-child { border-left: none; }
+  .exam-q-table tbody tr:last-child td { border-bottom: none; }
+
+  .exam-q-table td.q-num-cell { text-align: center; vertical-align: middle; font-weight: 700; font-size: 9.6pt; padding: 2mm 0.8mm; }
+  .exam-q-table td.q-content-cell { text-align: right; padding: 2.2mm 2.8mm 2.4mm; line-height: 1.65; word-break: break-word; }
+  .exam-q-table td.q-score-cell { text-align: center; vertical-align: middle; font-weight: 700; font-size: 9.4pt; padding: 2mm 0.8mm; }
+
+  .q-text { white-space: pre-wrap; word-break: break-word; margin: 0; }
+  .q-text.is-fill { line-height: 1.85; }
+  .q-answer-lines { margin-top: 1mm; }
+  .q-answer-line { height: 7.6mm; border-bottom: 0.65pt dotted #334155; width: 100%; }
+
+  .q-mcq-grid { display: grid; gap: 1.6mm 4mm; margin-top: 2mm; font-size: 9.4pt; line-height: 1.5; }
+  .q-mcq-grid.cols-1 { grid-template-columns: 1fr; }
+  .q-mcq-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .q-mcq-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4mm 2.5mm; }
+  .q-mcq-opt { word-break: break-word; display: flex; align-items: baseline; gap: 1.2mm; }
+  .q-mcq-opt-key { font-weight: 700; flex-shrink: 0; }
+
+  .q-sa-title { font-weight: 700; margin: 0 0 1.4mm; white-space: pre-wrap; word-break: break-word; }
+  .q-sa-list { display: flex; flex-direction: column; gap: 1.3mm; }
+  .q-sa-item { line-height: 1.65; word-break: break-word; }
+  .q-sa-key { font-weight: 700; margin-left: 1.2mm; }
+  .q-sa-blank { white-space: nowrap; margin-right: 1.2mm; }
+  .q-sa-mini-score { font-size: 8.6pt; font-weight: 700; margin-right: 1.5mm; white-space: nowrap; }
+
+  .exam-footer {
+    flex: 0 0 auto;
+    margin-top: auto;
+    padding-top: 2.5mm;
+    text-align: center;
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #000;
+    line-height: 1.4;
+    word-break: break-word;
+  }
+
+  /* Toast */
+  .toast-container {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 150;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    pointer-events: auto;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 10px;
+    box-shadow: var(--shadow-md);
+    font-size: 13px;
+    font-weight: 600;
+    border-right: 4px solid var(--primary);
+    max-width: 360px;
+  }
+  .toast.is-success { border-right-color: #22c55e; }
+  .toast.is-error { border-right-color: #ef4444; }
+  .toast.is-warn { border-right-color: #f59e0b; }
+
+  #measure-root {
+    position: fixed;
+    top: -99999px;
+    left: -99999px;
+    visibility: hidden;
+    pointer-events: none;
+    width: 210mm;
+    direction: rtl;
+    z-index: -1;
+  }
+  #print-root { display: none; }
+
+  /* ==================== RESPONSIVE ==================== */
+  @media (max-width: 960px) {
+    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .filter-bar { grid-template-columns: 1fr 1fr; }
+    .filter-bar input { grid-column: span 2; }
+  }
+
+  @media (max-width: 860px) {
+    .table-wrap { display: none; }
+    .mobile-exam-list { display: flex; }
+  }
+
+  @media (max-width: 600px) {
+    .app-header-inner { padding: 10px 12px; }
+    .brand-title { font-size: 14.5px; }
+    .admin-email-pill { max-width: 100%; width: 100%; text-align: center; }
+    .header-right-tools { width: 100%; }
+    .header-right-tools .btn { flex: 1; min-height: 38px; }
+    .container { padding: 12px 10px 28px; gap: 12px; }
+    .stats-grid { gap: 8px; }
+    .stat-card { padding: 11px 12px; }
+    .stat-value { font-size: 19px; }
+    .filter-bar { padding: 12px; grid-template-columns: 1fr; gap: 8px; }
+    .filter-bar input { grid-column: span 1; font-size: 16px; }
+    .filter-bar select { font-size: 16px; }
+    .field input { font-size: 16px; }
+    .toast-container { left: 12px; right: 12px; bottom: 12px; }
+    .toast { max-width: none; }
+    .modal-foot { flex-direction: column-reverse; }
+    .modal-foot .btn { width: 100%; min-height: 42px; }
+  }
+
+  /* ==================== PRINT ==================== */
+  @page { size: A4 portrait; margin: 0; }
+  @media print {
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #fff !important;
+      width: 210mm !important;
+      height: auto !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    #app, #measure-root, .modal-backdrop, .toast-container {
+      display: none !important;
+    }
+    #print-root {
+      display: block !important;
+      width: 210mm !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    #print-root .a4-page {
+      width: 210mm !important;
+      height: 296.5mm !important;
+      padding: 10mm !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+      transform: none !important;
+      page-break-after: always !important;
+      break-after: page !important;
+      overflow: hidden !important;
+    }
+    #print-root .a4-page:last-child {
+      page-break-after: auto !important;
+      break-after: auto !important;
+    }
+  }
+
+  /* ==================== UNIFIED SUITE NAV, IFRAMES, USERS & SETTINGS ==================== */
+  .suite-nav {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, .04);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .suite-nav-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 8px 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .suite-tab-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .suite-tab-btn:hover {
+    background: #f1f5f9;
+    color: var(--navy);
+  }
+  .suite-tab-btn.active {
+    background: var(--navy);
+    color: #ffffff;
+    border-color: var(--navy);
+  }
+  .suite-tab-btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+  .suite-section { display: none; }
+  .suite-section.active { display: block; }
+  html.is-module-tab, body.is-module-tab {
+    height: 100%;
+    overflow: hidden;
+  }
+  body.is-module-tab #app {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  body.is-module-tab #dashboard-view {
+    height: 100vh;
+    height: 100dvh;
+    display: flex !important;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  body.is-module-tab .app-header,
+  body.is-module-tab .suite-nav {
+    flex-shrink: 0;
+  }
+  body.is-module-tab #section-seating.active,
+  body.is-module-tab #section-schedule.active {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .module-frame-shell {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .module-frame-card {
+    flex: 1 1 auto;
+    min-height: 0;
+    background: #fff;
+    border: 0;
+    border-radius: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .module-frame-bar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 14px;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+  .module-iframe {
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border: 0;
+    display: block;
+    background: #f4f6f9;
+  }
+  .publish-error-box {
+    margin-top: 12px;
+    padding: 10px 13px;
+    border-radius: 9px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    font-size: 12.5px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    display: none;
+  }
+  .publish-error-box.visible { display: block; }
+  .publish-error-box.is-success {
+    background: #f0fdf4;
+    border-color: #86efac;
+    color: #166534;
+  }
+  .section-card-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .section-card-head h2 {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .section-card-head p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+  .section-card-body { padding: 18px; }
+  .suite-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .suite-form-grid .span-2 { grid-column: 1 / -1; }
+  .suite-perm-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
+  .suite-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .suite-check input { width: 16px; height: 16px; accent-color: var(--navy); }
+  .pw-gen-row { display: flex; gap: 8px; align-items: stretch; }
+  .pw-gen-row input { flex: 1; min-width: 0; }
+  .cred-box {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    color: #14532d;
+    font-size: 13px;
+    line-height: 1.8;
+    display: none;
+  }
+  .cred-box.visible { display: block; }
+  .cred-mono {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    direction: ltr;
+    unicode-bidi: embed;
+    background: #ffffff;
+    border: 1px solid #bbf7d0;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-weight: 700;
+    user-select: all;
+  }
+  .config-notice {
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+    font-size: 12.5px;
+    line-height: 1.7;
+    display: none;
+  }
+  .config-notice.visible { display: block; }
+  .role-badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #e0f2fe;
+    color: #075985;
+  }
+  .role-badge.is-owner { background: #ede9fe; color: #5b21b6; }
+  .status-badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .status-badge.is-active { background: #dcfce7; color: #166534; }
+  .status-badge.is-inactive { background: #fee2e2; color: #991b1b; }
+  .publish-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .publish-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .publish-box h3 { margin: 0; font-size: 14px; color: var(--navy); }
+  .publish-box p { margin: 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.65; }
+  .portal-status-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #f8fafc;
+  }
+  .section-stack { display: flex; flex-direction: column; gap: 16px; }
+  @media (max-width: 760px) {
+    .suite-form-grid, .publish-grid { grid-template-columns: 1fr; }
+    .pw-gen-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <!-- LOGIN VIEW -->
+  <section id="login-view" class="login-screen">
+    <div class="login-card">
+      <div class="login-head">
+        <div class="login-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="26" height="26">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <h1>پنل یکپارچه مدیریت امتحانات</h1>
+        <p>ورود فقط برای مدیران و کاربران مجاز</p>
+      </div>
+      <form class="login-body" id="login-form" novalidate>
+        <div class="config-notice" id="login-config-notice" role="status"></div>
+        <div class="field">
+          <label for="login-email">نام کاربری یا ایمیل</label>
+          <input type="text" id="login-email" class="input-ltr" autocomplete="username" placeholder="username یا email@domain" required>
+        </div>
+        <div class="field">
+          <label for="login-password">رمز عبور</label>
+          <div class="pw-wrap">
+            <input type="password" id="login-password" class="input-ltr" autocomplete="current-password" placeholder="••••••••" required>
+            <button type="button" class="pw-toggle" id="btn-toggle-pw" aria-label="نمایش یا مخفی کردن رمز عبور">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="alert-box alert-error" id="login-error" role="alert"></div>
+        <button type="submit" class="btn btn-primary" id="btn-login-submit" style="min-height:44px;width:100%">ورود به پنل مدیریت</button>
+        <p class="login-note">احراز هویت امن از طریق Supabase Auth انجام می‌شود و هیچ رمز عبوری داخل کد صفحه ذخیره نشده است.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashboard-view" style="display:none">
+    <header class="app-header">
+      <div class="app-header-inner">
+        <div class="brand-group">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title" id="admin-brand-title">پنل یکپارچه مدیریت امتحانات</h1>
+            <p class="brand-subtitle" id="admin-brand-subtitle">آزمون‌های معلم‌ها، حوزه‌بندی و کارت ورود، برنامه و ابلاغ، مدیریت کاربران</p>
+          </div>
+        </div>
+        <div class="header-right-tools">
+          <span class="admin-email-pill" id="admin-email-display"></span>
+          <button type="button" class="btn btn-header-ghost btn-sm" id="btn-refresh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            بروزرسانی
+          </button>
+          <button type="button" class="btn btn-header-ghost btn-sm" id="btn-logout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            خروج
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="suite-nav" aria-label="بخش‌های پنل مدیریت">
+      <div class="suite-nav-inner">
+        <button type="button" class="suite-tab-btn active" data-suite-tab="exams" id="nav-tab-exams">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>۱. آزمون‌های معلم‌ها</span>
+        </button>
+        <button type="button" class="suite-tab-btn" data-suite-tab="seating" id="nav-tab-seating">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+          <span>۲. حوزه امتحان و کارت ورود</span>
+        </button>
+        <button type="button" class="suite-tab-btn" data-suite-tab="schedule" id="nav-tab-schedule">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>۳. برنامه، کشیک، ابلاغ و صورت‌جلسه</span>
+        </button>
+        <button type="button" class="suite-tab-btn" data-suite-tab="users" id="nav-tab-users" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+          <span>۴. مدیریت کاربران</span>
+        </button>
+        <button type="button" class="suite-tab-btn" data-suite-tab="settings" id="nav-tab-settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>۵. تنظیمات و انتشار دانش‌آموز</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- SECTION 1: EXAM SUBMISSIONS (EXACT ORIGINAL DASHBOARD) -->
+    <section id="section-exams" class="suite-section active">
+    <main class="container">
+      <!-- KPI CARDS -->
+      <section class="stats-grid" aria-label="خلاصه آمار">
+        <div class="stat-card">
+          <span class="stat-label">کل آزمون‌های دریافت‌شده</span>
+          <span class="stat-value" id="stat-total-exams">۰</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">دریافتی امروز</span>
+          <span class="stat-value" id="stat-today-exams">۰</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">تعداد دروس ثبت‌شده</span>
+          <span class="stat-value" id="stat-unique-subjects">۰</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">مجموع سوالات آرشیو</span>
+          <span class="stat-value" id="stat-total-questions">۰</span>
+        </div>
+      </section>
+
+      <!-- EXAMS LIST CARD -->
+      <section class="card" aria-label="لیست آزمون‌های ارسالی">
+        <div class="filter-bar">
+          <input type="text" id="filter-search" placeholder="جستجو: درس، طراح، پایه یا تاریخ...">
+          <select id="filter-grade" aria-label="فیلتر پایه">
+            <option value="">همه پایه‌ها</option>
+          </select>
+          <select id="filter-sort" aria-label="مرتب‌سازی">
+            <option value="newest">جدیدترین ارسال</option>
+            <option value="oldest">قدیمی‌ترین ارسال</option>
+            <option value="subject">بر اساس نام درس</option>
+            <option value="exam_date">بر اساس تاریخ امتحان</option>
+          </select>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-filters">پاک کردن فیلتر</button>
+        </div>
+
+        <div id="exams-state-box" class="state-box" style="display:none"></div>
+
+        <div class="table-wrap" id="desktop-table-wrap">
+          <table class="exams-table">
+            <thead>
+              <tr>
+                <th>ردیف</th>
+                <th>نام درس و فایل</th>
+                <th>پایه</th>
+                <th>طراح سوال</th>
+                <th>تاریخ و ساعت امتحان</th>
+                <th>سوال / صفحه</th>
+                <th>جمع بارم</th>
+                <th>زمان ارسال</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="exams-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="mobile-exam-list" id="exams-mobile-list"></div>
+      </section>
+    </main>
+    </section>
+
+    <!-- SECTION 2: SEATING & ADMISSION CARDS (ISOLATED IFRAME) -->
+    <section id="section-seating" class="suite-section" aria-label="حوزه امتحان و کارت ورود">
+      <div class="module-frame-shell">
+        <div class="module-frame-card">
+          <div class="module-frame-bar">
+            <span>ماژول مستقل حوزه امتحان، کارت ورود (۹ کارت در A4)، برچسب صندلی (۱۲ عدد در A4) و حضور و غیاب — داده‌ها روی همین مرورگر ذخیره می‌شوند.</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-sync-seating">اعمال مشخصات مشترک مدرسه</button>
+          </div>
+          <iframe id="iframe-seating" class="module-iframe" title="ماژول حوزه امتحان و کارت ورود" data-src="modules/seating.html"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SCHEDULE, PROCTOR, EBLAGH & MINUTES (ISOLATED IFRAME) -->
+    <section id="section-schedule" class="suite-section" aria-label="برنامه امتحانات، کشیک، ابلاغ و صورت‌جلسه">
+      <div class="module-frame-shell">
+        <div class="module-frame-card">
+          <div class="module-frame-bar">
+            <span>ماژول مستقل برنامه امتحانی، همکاران و چیدمان کشیک، ابلاغ مراقب (دو نسخه A4 افقی) و صورت‌جلسه دوصفحه‌ای.</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-sync-schedule">اعمال مشخصات مشترک مدرسه</button>
+          </div>
+          <iframe id="iframe-schedule" class="module-iframe" title="ماژول برنامه، کشیک، ابلاغ و صورت‌جلسه" data-src="modules/schedule.html"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: USER MANAGEMENT (OWNER ONLY) -->
+    <section id="section-users" class="suite-section" aria-label="مدیریت کاربران مجاز">
+      <main class="container section-stack">
+        <div class="card">
+          <div class="section-card-head">
+            <div>
+              <h2>ایجاد کاربر جدید برای ورود به پنل مدیریت</h2>
+              <p>ساخت حساب کاربری فقط از طریق Edge Function امن سمت سرور انجام می‌شود و هیچ کلید محرمانه‌ای داخل مرورگر قرار ندارد.</p>
+            </div>
+          </div>
+          <div class="section-card-body">
+            <form id="create-user-form" novalidate>
+              <div class="suite-form-grid">
+                <div class="field">
+                  <label for="new-user-username">نام کاربری (انگلیسی یا ایمیل)</label>
+                  <input type="text" id="new-user-username" class="input-ltr" placeholder="مثلاً: deputy1" autocomplete="off" required>
+                </div>
+                <div class="field">
+                  <label for="new-user-fullname">نام و نام خانوادگی</label>
+                  <input type="text" id="new-user-fullname" placeholder="مثلاً: معاون آموزشی">
+                </div>
+                <div class="field">
+                  <label for="new-user-password">رمز عبور (حداقل ۱۰ کاراکتر، شامل حرف و عدد)</label>
+                  <div class="pw-gen-row">
+                    <input type="password" id="new-user-password" class="input-ltr" autocomplete="new-password" placeholder="حداقل ۱۰ کاراکتر" required>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-gen-pw">ساخت رمز امن</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-new-pw">نمایش</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="new-user-role">نقش کاربر</label>
+                  <select id="new-user-role">
+                    <option value="staff">همکار مجاز (محدود به بخش‌های انتخابی)</option>
+                    <option value="owner">مدیر ارشد (دسترسی کامل + مدیریت کاربران)</option>
+                  </select>
+                </div>
+                <div class="field span-2">
+                  <label>بخش‌های مجاز برای کاربر</label>
+                  <div class="suite-perm-group">
+                    <label class="suite-check"><input type="checkbox" id="perm-exams" checked> آزمون‌های معلم‌ها</label>
+                    <label class="suite-check"><input type="checkbox" id="perm-seating" checked> حوزه امتحان و کارت ورود</label>
+                    <label class="suite-check"><input type="checkbox" id="perm-schedule" checked> برنامه، کشیک، ابلاغ و صورت‌جلسه</label>
+                  </div>
+                </div>
+              </div>
+              <div class="alert-box alert-error" id="create-user-error" role="alert" style="margin-top:12px"></div>
+              <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+                <button type="submit" class="btn btn-primary" id="btn-create-user-submit">ایجاد کاربر جدید</button>
+              </div>
+            </form>
+            <div class="cred-box" id="created-cred-box" role="status"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-card-head">
+            <div>
+              <h2>کاربران دارای اجازه ورود</h2>
+              <p>می‌توانید کاربران را موقتاً غیرفعال یا به‌طور کامل حذف کنید.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reload-users">بروزرسانی لیست</button>
+          </div>
+          <div id="users-state-box" class="state-box" style="display:none"></div>
+          <div class="table-wrap" id="users-table-wrap">
+            <table class="exams-table">
+              <thead>
+                <tr>
+                  <th>ردیف</th>
+                  <th>نام کاربری / ایمیل</th>
+                  <th>نام نمایشی</th>
+                  <th>نقش</th>
+                  <th>بخش‌های مجاز</th>
+                  <th>وضعیت</th>
+                  <th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- SECTION 5: SHARED SETTINGS & STUDENT PORTAL PUBLISH -->
+    <section id="section-settings" class="suite-section" aria-label="تنظیمات مشترک و انتشار پنل دانش‌آموز">
+      <main class="container section-stack">
+        <div class="card">
+          <div class="section-card-head">
+            <div>
+              <h2>مشخصات مشترک مدرسه</h2>
+              <p>این اطلاعات برای همگام‌سازی سریع با ماژول‌های حوزه امتحان و برنامه/ابلاغ و نیز درج روی کارت دانش‌آموز در پنل استعلام ذخیره می‌شود.</p>
+            </div>
+          </div>
+          <div class="section-card-body">
+            <div class="suite-form-grid">
+              <div class="field">
+                <label for="shared-school-name">نام کامل مدرسه</label>
+                <input type="text" id="shared-school-name" placeholder="مثلاً: دبیرستان ...">
+              </div>
+              <div class="field">
+                <label for="shared-school-short">نام کوتاه مدرسه (اختیاری - برای ابلاغ و صورت‌جلسه)</label>
+                <input type="text" id="shared-school-short" placeholder="در صورت خالی بودن، نام کامل استفاده می‌شود">
+              </div>
+              <div class="field">
+                <label for="shared-school-stage">دوره / مقطع (اختیاری)</label>
+                <input type="text" id="shared-school-stage" placeholder="مثلاً: دوره اول متوسطه">
+              </div>
+              <div class="field">
+                <label for="shared-principal-name">نام مدیر</label>
+                <input type="text" id="shared-principal-name" placeholder="نام و نام خانوادگی مدیر">
+              </div>
+              <div class="field">
+                <label for="shared-vice1">نام معاون ۱ (اختیاری - صورت‌جلسه)</label>
+                <input type="text" id="shared-vice1" placeholder="اختیاری">
+              </div>
+              <div class="field">
+                <label for="shared-vice2">نام معاون ۲ (اختیاری - صورت‌جلسه)</label>
+                <input type="text" id="shared-vice2" placeholder="اختیاری">
+              </div>
+              <div class="field">
+                <label for="shared-province">اداره کل / استان</label>
+                <input type="text" id="shared-province" placeholder="مثلاً: اداره کل آموزش و پرورش استان ...">
+              </div>
+              <div class="field">
+                <label for="shared-district">مدیریت / شهرستان</label>
+                <input type="text" id="shared-district" placeholder="مثلاً: مدیریت آموزش و پرورش شهرستان ...">
+              </div>
+              <div class="field">
+                <label for="shared-exam-title">عنوان امتحانات / نوبت</label>
+                <input type="text" id="shared-exam-title" placeholder="مثلاً: نوبت اول">
+              </div>
+              <div class="field">
+                <label for="shared-academic-year">سال تحصیلی</label>
+                <input type="text" id="shared-academic-year" class="input-ltr" placeholder="مثلاً: 1405-1406">
+              </div>
+              <div class="field">
+                <label for="shared-issue-date">تاریخ صدور ابلاغ</label>
+                <input type="text" id="shared-issue-date" class="input-ltr" placeholder="مثلاً: 1405/10/06">
+              </div>
+              <div class="field">
+                <label for="shared-attachment">پیوست ابلاغ</label>
+                <input type="text" id="shared-attachment" placeholder="ندارد">
+              </div>
+              <div class="field">
+                <label for="shared-gender-title">عنوان خطاب همکاران (ابلاغ و صورت‌جلسه)</label>
+                <select id="shared-gender-title">
+                  <option value="آقای / برادر">آقای / برادر</option>
+                  <option value="سرکار خانم / خواهر">سرکار خانم / خواهر</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="shared-digit-style">ارقام نمایشی</label>
+                <select id="shared-digit-style">
+                  <option value="fa">فارسی (۱، ۲، ۳)</option>
+                  <option value="en">انگلیسی (1, 2, 3)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="shared-phone">شماره تماس مدرسه (پاورقی ابلاغ)</label>
+                <input type="text" id="shared-phone" class="input-ltr" placeholder="اختیاری">
+              </div>
+              <div class="field">
+                <label for="shared-postal">کد پستی مدرسه (پاورقی ابلاغ)</label>
+                <input type="text" id="shared-postal" class="input-ltr" placeholder="اختیاری">
+              </div>
+              <div class="field span-2">
+                <label for="shared-address">نشانی مدرسه (پاورقی ابلاغ و برنامه)</label>
+                <input type="text" id="shared-address" placeholder="اختیاری">
+              </div>
+              <div class="field">
+                <label for="shared-start-seat">شروع شماره صندلی (حوزه امتحان)</label>
+                <input type="number" id="shared-start-seat" class="input-ltr" min="1" placeholder="مثلاً: 1">
+              </div>
+              <div class="field">
+                <label for="shared-end-seat">پایان شماره صندلی (حوزه امتحان)</label>
+                <input type="number" id="shared-end-seat" class="input-ltr" min="0" placeholder="مثلاً: 106">
+              </div>
+              <div class="field">
+                <label for="shared-numbering-mode">روش شماره‌گذاری صندلی‌ها</label>
+                <select id="shared-numbering-mode">
+                  <option value="per-grade">هر پایه جداگانه</option>
+                  <option value="global">سراسری (کل مدرسه)</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+              <button type="button" class="btn btn-primary" id="btn-save-shared-settings">ذخیره و اعمال در ماژول‌ها</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-card-head">
+            <div>
+              <h2>انتشار اطلاعات برای پنل استعلام دانش‌آموزان (index.html)</h2>
+              <p>دانش‌آموز فقط با وارد کردن کد ملی خود، شماره صندلی، کارت ورود به جلسه و تاریخ امتحان‌های پایه خودش را می‌بیند. دسترسی عمومی به کل لیست مسدود است.</p>
+            </div>
+          </div>
+          <div class="section-card-body">
+            <div class="portal-status-strip">
+              <div id="portal-status-text" style="font-size:13px;font-weight:700;color:var(--navy)">وضعیت پنل دانش‌آموز: در حال بررسی...</div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-portal">تغییر وضعیت نمایش</button>
+            </div>
+            <div id="portal-meta-text" style="margin-top:8px;font-size:12px;color:var(--text-muted)"></div>
+
+            <div class="publish-grid">
+              <div class="publish-box">
+                <h3>انتشار شماره صندلی و کارت ورود</h3>
+                <p>اطلاعات دانش‌آموزان صندلی‌دار از ماژول «حوزه امتحان و کارت ورود» خوانده و روی سرور منتشر می‌شود تا دانش‌آموز فقط با کد ملی خود آن را ببیند.</p>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-publish-seating">انتشار لیست دانش‌آموزان روی سرور</button>
+              </div>
+              <div class="publish-box">
+                <h3>انتشار تاریخ امتحان‌های هر پایه</h3>
+                <p>برنامه امتحانی ثبت‌شده در ماژول «برنامه، کشیک، ابلاغ و صورت‌جلسه» روی سرور منتشر می‌شود و برای پایه هر دانش‌آموز نمایش داده می‌شود.</p>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-publish-schedule">انتشار برنامه امتحانات روی سرور</button>
+              </div>
+            </div>
+
+            <div class="publish-error-box" id="publish-feedback-box" role="status"></div>
+            <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <button type="button" class="btn btn-danger-outline btn-sm" id="btn-clear-portal-data">پاک‌سازی اطلاعات منتشرشده دانش‌آموزان از سرور</button>
+              <span style="font-size:12px;color:var(--text-muted)">(اطلاعات محلی داخل مرورگر شما دست‌نخورده باقی می‌ماند.)</span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+  </div>
+</div>
+
+<!-- PREVIEW MODAL -->
+<div class="modal-backdrop" id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+  <div class="modal modal-preview">
+    <div class="modal-head">
+      <span class="modal-head-title" id="preview-modal-title">پیش‌نمایش برگه امتحان</span>
+      <div class="modal-head-tools">
+        <button type="button" class="btn btn-primary btn-sm" id="preview-print-btn">چاپ / ذخیره PDF</button>
+        <button type="button" class="btn btn-docx btn-sm" id="preview-docx-btn">دانلود Word</button>
+        <button type="button" class="modal-close-btn" id="preview-modal-close" aria-label="بستن">×</button>
+      </div>
+    </div>
+    <div class="modal-body preview-stage" id="preview-modal-body"></div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div class="modal-backdrop" id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-head-title" id="delete-modal-title">حذف آزمون</span>
+      <button type="button" class="modal-close-btn" id="delete-modal-close" aria-label="بستن">×</button>
+    </div>
+    <div class="modal-body" id="delete-modal-message"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" id="delete-cancel">انصراف</button>
+      <button type="button" class="btn btn-danger" id="delete-confirm">بله، حذف شود</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container" aria-live="polite"></div>
+<div id="measure-root" aria-hidden="true"></div>
+<div id="print-root" aria-hidden="true"></div>
+
+<script src="config.js?v=2"></script>
+<script>
+(function () {
+  'use strict';
+
+  var SUITE_CFG = (typeof window !== 'undefined' && window.EXAM_SUITE_CONFIG && typeof window.EXAM_SUITE_CONFIG === 'object')
+    ? window.EXAM_SUITE_CONFIG
+    : {};
+  var SUPABASE_CONFIG = {
+    url: typeof SUITE_CFG.supabaseUrl === 'string' ? SUITE_CFG.supabaseUrl.trim() : '',
+    publishableKey: typeof SUITE_CFG.supabasePublishableKey === 'string' ? SUITE_CFG.supabasePublishableKey.trim() : '',
+    bucket: (typeof SUITE_CFG.bucket === 'string' && SUITE_CFG.bucket.trim()) ? SUITE_CFG.bucket.trim() : 'exams',
+    table: (typeof SUITE_CFG.examsTable === 'string' && SUITE_CFG.examsTable.trim()) ? SUITE_CFG.examsTable.trim() : 'exam_submissions',
+    panelUsersTable: (typeof SUITE_CFG.panelUsersTable === 'string' && SUITE_CFG.panelUsersTable.trim()) ? SUITE_CFG.panelUsersTable.trim() : 'panel_users',
+    usernameDomain: (typeof SUITE_CFG.usernameDomain === 'string' && SUITE_CFG.usernameDomain.trim()) ? SUITE_CFG.usernameDomain.trim() : 'school.local',
+    adminUsersFunction: (typeof SUITE_CFG.adminUsersFunction === 'string' && SUITE_CFG.adminUsersFunction.trim()) ? SUITE_CFG.adminUsersFunction.trim() : 'admin-users'
+  };
+
+  var SESSION_KEY = 'school_admin_session_v1';
+  var SHARED_SETTINGS_KEY = 'school_suite_shared_settings_v1';
+  var currentProfile = null; // { user_id, username, full_name, role, permissions, is_active }
+  var activeSuiteTab = 'exams';
+  var loadedIframes = { seating: false, schedule: false };
+  var pendingBridgeRequests = {};
+  var portalSettingsCache = { portal_enabled: false, school_name: '', exam_title: '', students_published_at: null, schedule_published_at: null };
+  var BLANK_DOTS = '................';
+  var DEFAULT_SHORT_TITLE = 'به سوالات زیر جواب کوتاه دهید:';
+  var PERSIAN_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+  var PERSIAN_ALPHA = ['الف', 'ب', 'ج', 'د', 'هـ', 'و', 'ز', 'ح', 'ط', 'ی', 'ک', 'ل', 'م', 'ن', 'س', 'ع', 'ف', 'ص', 'ق', 'ر'];
+  var MCQ_LABELS = ['الف', 'ب', 'ج', 'د'];
+
+  var session = null; // { access_token, refresh_token, email, expires_at }
+  var allExams = [];
+  var pendingDeleteRow = null;
+  var activePreviewRow = null;
+  var previewDraft = null;
+
+  /* ==================== SAFE HELPERS ==================== */
+  function toEnglishDigits(str) {
+    return String(str == null ? '' : str)
+      .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); });
+  }
+
+  function formatDigits(value, style) {
+    var en = toEnglishDigits(value);
+    if (style === 'en') return en;
+    return en.replace(/[0-9]/g, function (d) { return PERSIAN_DIGITS[Number(d)]; });
+  }
+
+  function roundScore(n) {
+    var num = parseFloat(n);
+    if (!isFinite(num) || num < 0) return 0;
+    return Math.round(num * 1000) / 1000;
+  }
+
+  function formatScore(num, style) {
+    var s = String(roundScore(num));
+    if (s.indexOf('.') !== -1) s = s.replace(/\.?0+$/, '');
+    return formatDigits(s, style || 'fa');
+  }
+
+  function getSubLabel(index, numbering, digitStyle) {
+    if (numbering === 'num') return formatDigits(index + 1, digitStyle) + '-';
+    var letter = index < PERSIAN_ALPHA.length ? PERSIAN_ALPHA[index] : formatDigits(index + 1, digitStyle);
+    return letter + ')';
+  }
+
+  function getQuestionScore(q) {
+    if (q.type === 'short' && q.shortScoreMode === 'individual') {
+      var sum = 0;
+      var subs = Array.isArray(q.subQuestions) ? q.subQuestions : [];
+      for (var i = 0; i < subs.length; i++) sum += roundScore(subs[i].score);
+      return roundScore(sum);
+    }
+    return roundScore(q.score);
+  }
+
+  function clampInt(val, min, max, fallback) {
+    var n = parseInt(toEnglishDigits(val), 10);
+    if (!isFinite(n)) return fallback;
+    return Math.max(min, Math.min(max, n));
+  }
+
+  function formatDateTimeFa(iso) {
+    if (!iso) return '—';
+    try {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso);
+      return new Intl.DateTimeFormat('fa-IR', {
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit'
+      }).format(d);
+    } catch (e) {
+      return String(iso).slice(0, 16).replace('T', ' ');
+    }
+  }
+
+  function isSameLocalDay(isoA, dateB) {
+    if (!isoA) return false;
+    var a = new Date(isoA);
+    if (isNaN(a.getTime())) return false;
+    return a.getFullYear() === dateB.getFullYear() &&
+      a.getMonth() === dateB.getMonth() &&
+      a.getDate() === dateB.getDate();
+  }
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      var keys = Object.keys(attrs);
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var v = attrs[k];
+        if (v === undefined || v === null || v === false) continue;
+        if (k === 'className') node.className = v;
+        else if (k === 'text') node.textContent = String(v);
+        else if (k === 'value') node.value = v;
+        else if (k === 'style' && typeof v === 'object') {
+          var sk = Object.keys(v);
+          for (var j = 0; j < sk.length; j++) node.style[sk[j]] = v[sk[j]];
+        } else if (k.indexOf('on') === 0 && typeof v === 'function') {
+          node.addEventListener(k.slice(2).toLowerCase(), v);
+        } else {
+          node.setAttribute(k, v === true ? '' : String(v));
+        }
+      }
+    }
+    if (children !== undefined && children !== null) {
+      var arr = Array.isArray(children) ? children : [children];
+      for (var c = 0; c < arr.length; c++) {
+        var child = arr[c];
+        if (child === null || child === undefined || child === false) continue;
+        if (typeof child === 'string' || typeof child === 'number') {
+          node.appendChild(document.createTextNode(String(child)));
+        } else {
+          node.appendChild(child);
+        }
+      }
+    }
+    return node;
+  }
+
+  function showToast(msg, variant) {
+    var box = document.getElementById('toast-container');
+    var t = el('div', { className: 'toast' + (variant ? ' is-' + variant : ''), text: msg });
+    box.appendChild(t);
+    setTimeout(function () {
+      if (t.parentNode) t.parentNode.removeChild(t);
+    }, 3400);
+  }
+
+  function encodeStoragePath(pathStr) {
+    return String(pathStr || '').split('/').map(encodeURIComponent).join('/');
+  }
+
+  function apiBase() {
+    return SUPABASE_CONFIG.url.trim().replace(/\/+$/, '');
+  }
+
+  function authHeaders(extra) {
+    var h = { apikey: SUPABASE_CONFIG.publishableKey.trim() };
+    if (session && session.access_token) {
+      h.Authorization = 'Bearer ' + session.access_token;
+    }
+    if (extra) {
+      var ks = Object.keys(extra);
+      for (var i = 0; i < ks.length; i++) h[ks[i]] = extra[ks[i]];
+    }
+    return h;
+  }
+
+  /* ==================== SESSION MANAGEMENT ==================== */
+  function saveSession(s) {
+    session = s;
+    try {
+      if (s) sessionStorage.setItem(SESSION_KEY, JSON.stringify(s));
+      else sessionStorage.removeItem(SESSION_KEY);
+    } catch (e) {}
+  }
+
+  function loadSession() {
+    try {
+      var raw = sessionStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !parsed.access_token) return null;
+      return parsed;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function ensureValidToken() {
+    if (!session || !session.access_token) return Promise.reject(new Error('UNAUTHORIZED'));
+    var nowSec = Math.floor(Date.now() / 1000);
+    if (session.expires_at && session.expires_at - 60 > nowSec) {
+      return Promise.resolve(session.access_token);
+    }
+    if (!session.refresh_token) {
+      return Promise.reject(new Error('UNAUTHORIZED'));
+    }
+    return fetch(apiBase() + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_CONFIG.publishableKey.trim(),
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ refresh_token: session.refresh_token })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('UNAUTHORIZED');
+      return r.json();
+    }).then(function (data) {
+      if (!data || !data.access_token) throw new Error('UNAUTHORIZED');
+      saveSession({
+        access_token: data.access_token,
+        refresh_token: data.refresh_token || session.refresh_token,
+        user_id: (data.user && data.user.id) || session.user_id || '',
+        email: (data.user && data.user.email) || session.email,
+        expires_at: data.expires_at || (Math.floor(Date.now() / 1000) + (data.expires_in || 3600))
+      });
+      return session.access_token;
+    });
+  }
+
+  function hasServerConfig() {
+    var k = SUPABASE_CONFIG.publishableKey;
+    return !!(SUPABASE_CONFIG.url && k && k.indexOf('sb_' + 'secret_') !== 0);
+  }
+
+  function isSecretKeyConfigured() {
+    var k = SUPABASE_CONFIG.publishableKey;
+    if (!k) return false;
+    if (k.indexOf('sb_' + 'secret_') === 0) return true;
+    if (k.indexOf('eyJ') === 0) {
+      try {
+        var parts = k.split('.');
+        if (parts.length === 3) {
+          var p = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
+          if (p && p.role === ('service_' + 'role')) return true;
+        }
+      } catch (ignore) {}
+    }
+    return false;
+  }
+
+  function normalizeLoginIdentifier(raw) {
+    var v = String(raw || '').trim().toLowerCase();
+    if (!v) return '';
+    if (v.indexOf('@') === -1) return v + '@' + SUPABASE_CONFIG.usernameDomain;
+    return v;
+  }
+
+  var SEATING_STORAGE_KEY = 'school_exam_panel_universal_v1';
+  var SCHEDULE_STORAGE_KEY = 'school_schedule_panel_v1';
+
+  function emptySharedSettingsObj() {
+    return {
+      schoolName: '',
+      schoolShort: '',
+      schoolStage: '',
+      principalName: '',
+      vice1: '',
+      vice2: '',
+      province: '',
+      districtName: '',
+      examTitle: '',
+      academicYear: '',
+      issueDate: '',
+      attachment: 'ندارد',
+      genderTitle: 'آقای / برادر',
+      phone: '',
+      postalCode: '',
+      address: '',
+      digitStyle: 'fa',
+      startSeat: 1,
+      endSeat: 0,
+      numberingMode: 'per-grade'
+    };
+  }
+
+  function cleanStr(v) { return typeof v === 'string' ? v.trim() : ''; }
+
+  function mergeNonEmpty(target, incoming) {
+    if (!incoming || typeof incoming !== 'object') return target;
+    var strKeys = ['schoolName', 'schoolShort', 'schoolStage', 'principalName', 'vice1', 'vice2',
+      'province', 'districtName', 'examTitle', 'academicYear', 'issueDate', 'attachment',
+      'genderTitle', 'phone', 'postalCode', 'address'];
+    for (var i = 0; i < strKeys.length; i++) {
+      var k = strKeys[i];
+      var v = cleanStr(incoming[k]);
+      if (v && !cleanStr(target[k])) target[k] = v;
+    }
+    if (!target.digitStyle && (incoming.digitStyle === 'en' || incoming.digitStyle === 'fa')) {
+      target.digitStyle = incoming.digitStyle;
+    }
+    if (incoming.numberingMode === 'global' || incoming.numberingMode === 'per-grade') {
+      if (!target.numberingMode) target.numberingMode = incoming.numberingMode;
+    }
+    var ss = parseInt(toEnglishDigits(incoming.startSeat), 10);
+    var es = parseInt(toEnglishDigits(incoming.endSeat), 10);
+    if ((!target.endSeat || target.endSeat < 1) && Number.isInteger(ss) && Number.isInteger(es) && ss >= 1 && es >= ss) {
+      target.startSeat = ss;
+      target.endSeat = es;
+    }
+    return target;
+  }
+
+  function loadSharedSettings() {
+    var base = emptySharedSettingsObj();
+    try {
+      var raw = localStorage.getItem(SHARED_SETTINGS_KEY);
+      if (raw) {
+        var p = JSON.parse(raw);
+        if (p && typeof p === 'object') {
+          Object.keys(base).forEach(function (k) {
+            if (p[k] !== undefined && p[k] !== null) base[k] = p[k];
+          });
+        }
+      }
+    } catch (e) {}
+    // Backfill any empty field from seating or schedule local storage so info is entered once!
+    try {
+      var sRaw = localStorage.getItem(SEATING_STORAGE_KEY);
+      if (sRaw) {
+        var sp = JSON.parse(sRaw);
+        if (sp && sp.settings) {
+          mergeNonEmpty(base, {
+            schoolName: sp.settings.schoolName,
+            principalName: sp.settings.principalName,
+            districtName: sp.settings.districtName,
+            examTitle: sp.settings.examTitle,
+            digitStyle: sp.settings.digitStyle,
+            startSeat: sp.settings.startSeat,
+            endSeat: sp.settings.endSeat,
+            numberingMode: sp.settings.numberingMode
+          });
+        }
+      }
+    } catch (e) {}
+    try {
+      var cRaw = localStorage.getItem(SCHEDULE_STORAGE_KEY);
+      if (cRaw) {
+        var cp = JSON.parse(cRaw);
+        if (cp && cp.settings) {
+          mergeNonEmpty(base, {
+            schoolName: cp.settings.schoolFull || cp.settings.schoolShort,
+            schoolShort: cp.settings.schoolShort,
+            schoolStage: cp.settings.schoolStage,
+            principalName: cp.settings.managerName,
+            vice1: cp.settings.vice1,
+            vice2: cp.settings.vice2,
+            province: cp.settings.province,
+            districtName: cp.settings.district,
+            examTitle: cp.settings.term,
+            academicYear: cp.settings.academicYear,
+            issueDate: cp.settings.issueDate,
+            attachment: cp.settings.attachment,
+            genderTitle: cp.settings.genderTitle,
+            phone: cp.settings.phone,
+            postalCode: cp.settings.postalCode,
+            address: cp.settings.address,
+            digitStyle: cp.settings.digitMode
+          });
+        }
+      }
+    } catch (e) {}
+    if (!base.schoolShort && base.schoolName) base.schoolShort = base.schoolName;
+    if (base.digitStyle !== 'en') base.digitStyle = 'fa';
+    if (base.numberingMode !== 'global') base.numberingMode = 'per-grade';
+    return base;
+  }
+
+  function saveSharedSettingsObj(obj) {
+    try { localStorage.setItem(SHARED_SETTINGS_KEY, JSON.stringify(obj)); } catch (e) {}
+  }
+
+  function applyIncomingSharedUpdate(incoming, sourceMod) {
+    var cur = loadSharedSettings();
+    var strKeys = ['schoolName', 'schoolShort', 'schoolStage', 'principalName', 'vice1', 'vice2',
+      'province', 'districtName', 'examTitle', 'academicYear', 'issueDate', 'attachment',
+      'genderTitle', 'phone', 'postalCode', 'address'];
+    for (var i = 0; i < strKeys.length; i++) {
+      var k = strKeys[i];
+      var v = cleanStr(incoming[k]);
+      if (v) cur[k] = v;
+    }
+    if (incoming.digitStyle === 'en' || incoming.digitStyle === 'fa') cur.digitStyle = incoming.digitStyle;
+    if (incoming.numberingMode === 'global' || incoming.numberingMode === 'per-grade') cur.numberingMode = incoming.numberingMode;
+    var ss = parseInt(toEnglishDigits(incoming.startSeat), 10);
+    var es = parseInt(toEnglishDigits(incoming.endSeat), 10);
+    if (Number.isInteger(ss) && Number.isInteger(es) && ss >= 1 && es >= ss) {
+      cur.startSeat = ss;
+      cur.endSeat = es;
+    }
+    saveSharedSettingsObj(cur);
+    updateHeaderBranding();
+    if (activeSuiteTab === 'settings') fillSharedSettingsForm();
+    if (sourceMod !== 'seating' && loadedIframes.seating) syncSettingsToIframe('seating');
+    if (sourceMod !== 'schedule' && loadedIframes.schedule) syncSettingsToIframe('schedule');
+  }
+
+  function updateHeaderBranding() {
+    var s = loadSharedSettings();
+    var t = document.getElementById('admin-brand-title');
+    if (t) t.textContent = s.schoolName.trim() ? ('پنل مدیریت امتحانات – ' + s.schoolName.trim()) : 'پنل یکپارچه مدیریت امتحانات';
+  }
+
+  function hasPerm(permKey) {
+    if (!currentProfile || !currentProfile.is_active) return false;
+    if (currentProfile.role === 'owner') return true;
+    var p = currentProfile.permissions || {};
+    return Boolean(p[permKey]);
+  }
+
+  function applyRolePermissions() {
+    var canExams = hasPerm('exams');
+    var canSeating = hasPerm('seating');
+    var canSchedule = hasPerm('schedule');
+    var isOwner = currentProfile && currentProfile.role === 'owner';
+    var canSettings = isOwner || canSeating || canSchedule;
+
+    document.getElementById('nav-tab-exams').style.display = canExams ? '' : 'none';
+    document.getElementById('nav-tab-seating').style.display = canSeating ? '' : 'none';
+    document.getElementById('nav-tab-schedule').style.display = canSchedule ? '' : 'none';
+    document.getElementById('nav-tab-users').style.display = isOwner ? '' : 'none';
+    document.getElementById('nav-tab-settings').style.display = canSettings ? '' : 'none';
+
+    var allowed = [];
+    if (canExams) allowed.push('exams');
+    if (canSeating) allowed.push('seating');
+    if (canSchedule) allowed.push('schedule');
+    if (isOwner) allowed.push('users');
+    if (canSettings) allowed.push('settings');
+
+    if (allowed.length === 0) {
+      showToast('هیچ بخشی برای این حساب کاربری فعال نشده است.', 'warn');
+      return;
+    }
+    if (allowed.indexOf(activeSuiteTab) === -1) activeSuiteTab = allowed[0];
+    switchSuiteTab(activeSuiteTab);
+  }
+
+  function switchSuiteTab(tabName) {
+    activeSuiteTab = tabName;
+    var btns = document.querySelectorAll('.suite-tab-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', btns[i].dataset.suiteTab === tabName);
+    }
+    var secs = ['exams', 'seating', 'schedule', 'users', 'settings'];
+    for (var j = 0; j < secs.length; j++) {
+      var elSec = document.getElementById('section-' + secs[j]);
+      if (elSec) elSec.classList.toggle('active', secs[j] === tabName);
+    }
+    var isMod = (tabName === 'seating' || tabName === 'schedule');
+    document.documentElement.classList.toggle('is-module-tab', isMod);
+    document.body.classList.toggle('is-module-tab', isMod);
+    if (isMod) {
+      ensureIframeLoaded(tabName);
+    }
+    if (tabName === 'users' && currentProfile && currentProfile.role === 'owner') {
+      fetchUsersList();
+    }
+    if (tabName === 'settings') {
+      fillSharedSettingsForm();
+      fetchPortalSettings();
+    }
+  }
+
+  function ensureIframeLoaded(modName) {
+    var fr = document.getElementById('iframe-' + modName);
+    if (!fr) return;
+    if (!fr.getAttribute('src') && fr.dataset.src) {
+      fr.setAttribute('src', fr.dataset.src);
+    } else if (loadedIframes[modName]) {
+      syncSettingsToIframe(modName);
+    }
+  }
+
+  function targetOriginForFrame() {
+    var lo = window.location.origin;
+    return (lo && lo !== 'null') ? lo : '*';
+  }
+
+  function isTrustedChildFrame(ev, modName) {
+    var fr = document.getElementById('iframe-' + modName);
+    if (!fr || ev.source !== fr.contentWindow) return false;
+    var lo = window.location.origin;
+    if (lo && lo !== 'null' && ev.origin !== lo) return false;
+    return true;
+  }
+
+  function syncSettingsToIframe(modName) {
+    var fr = document.getElementById('iframe-' + modName);
+    if (!fr || !fr.contentWindow) return;
+    var s = loadSharedSettings();
+    fr.contentWindow.postMessage({ type: 'SYNC_SCHOOL_SETTINGS', settings: s }, targetOriginForFrame());
+  }
+
+  function readModuleDataFromStorage(modName) {
+    try {
+      if (modName === 'seating') {
+        var rawS = localStorage.getItem(SEATING_STORAGE_KEY);
+        if (rawS) {
+          var ps = JSON.parse(rawS);
+          if (ps && Array.isArray(ps.students)) {
+            return { settings: ps.settings || {}, students: ps.students };
+          }
+        }
+      } else if (modName === 'schedule') {
+        var rawC = localStorage.getItem(SCHEDULE_STORAGE_KEY);
+        if (rawC) {
+          var pc = JSON.parse(rawC);
+          if (pc && Array.isArray(pc.exams)) {
+            return { settings: pc.settings || {}, exams: pc.exams };
+          }
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function requestModuleData(modName, msgType) {
+    // Prefer live iframe when already loaded; always fall back instantly to same-origin localStorage
+    if (!loadedIframes[modName]) {
+      var stored = readModuleDataFromStorage(modName);
+      if (stored) return Promise.resolve(stored);
+    }
+    return new Promise(function (resolve, reject) {
+      var reqId = 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      var timer = setTimeout(function () {
+        delete pendingBridgeRequests[reqId];
+        var fallback = readModuleDataFromStorage(modName);
+        if (fallback) resolve(fallback);
+        else reject(new Error('اطلاعاتی برای این ماژول یافت نشد؛ ابتدا در تب مربوطه اطلاعات را ثبت و ذخیره کنید.'));
+      }, 1800);
+      pendingBridgeRequests[reqId] = {
+        resolve: function (payload) { clearTimeout(timer); resolve(payload); },
+        reject: function (err) { clearTimeout(timer); reject(err); }
+      };
+      if (loadedIframes[modName]) {
+        var fr = document.getElementById('iframe-' + modName);
+        if (fr && fr.contentWindow) {
+          fr.contentWindow.postMessage({ type: msgType, requestId: reqId }, targetOriginForFrame());
+        } else {
+          clearTimeout(timer);
+          delete pendingBridgeRequests[reqId];
+          var fb = readModuleDataFromStorage(modName);
+          if (fb) resolve(fb);
+          else reject(new Error('ماژول در دسترس نیست.'));
+        }
+      } else {
+        ensureIframeLoaded(modName);
+      }
+    });
+  }
+
+  function setPublishFeedback(msg, isSuccess) {
+    var box = document.getElementById('publish-feedback-box');
+    if (!box) return;
+    if (!msg) {
+      box.textContent = '';
+      box.className = 'publish-error-box';
+      return;
+    }
+    box.textContent = msg;
+    box.className = 'publish-error-box visible' + (isSuccess ? ' is-success' : '');
+  }
+
+  function formatHttpErr(r, prefix) {
+    return r.text().then(function (t) {
+      var detail = '';
+      try {
+        var j = JSON.parse(t);
+        detail = [j.message, j.details, j.hint].filter(Boolean).join(' | ');
+      } catch (ignore) {
+        detail = String(t || '').slice(0, 220);
+      }
+      if (r.status === 401) throw new Error('UNAUTHORIZED');
+      if (r.status === 403) {
+        throw new Error(prefix + ' — دسترسی رد شد (HTTP 403). مطمئن شوید schema.sql کامل اجرا شده و حساب شما نقش owner یا مجوز لازم را دارد.' + (detail ? '\nجزئیات سرور: ' + detail : ''));
+      }
+      throw new Error(prefix + ' (HTTP ' + r.status + ')' + (detail ? '\nجزئیات سرور: ' + detail : ''));
+    });
+  }
+
+  function fetchCallerProfile() {
+    return ensureValidToken().then(function () {
+      var uid = session && session.user_id;
+      var url = apiBase() + '/rest/v1/' + encodeURIComponent(SUPABASE_CONFIG.panelUsersTable) +
+        '?select=user_id,username,full_name,role,permissions,is_active&limit=1' +
+        (uid ? '&user_id=eq.' + encodeURIComponent(uid) : '');
+      return fetch(url, { method: 'GET', headers: authHeaders() });
+    }).then(function (r) {
+      if (r.status === 401) throw new Error('UNAUTHORIZED');
+      if (!r.ok) {
+        return r.text().then(function (t) {
+          throw new Error('خطا در بررسی مجوز کاربر در جدول panel_users (HTTP ' + r.status + '): ' + t.slice(0, 100));
+        });
+      }
+      return r.json();
+    }).then(function (rows) {
+      if (!Array.isArray(rows) || rows.length === 0) {
+        throw new Error('NOT_AUTHORIZED');
+      }
+      var prof = rows[0];
+      if (!prof.is_active) {
+        throw new Error('USER_DISABLED');
+      }
+      currentProfile = prof;
+      return prof;
+    });
+  }
+
+  function showLoginView(errorMsg) {
+    document.documentElement.classList.remove('is-module-tab');
+    document.body.classList.remove('is-module-tab');
+    document.getElementById('dashboard-view').style.display = 'none';
+    document.getElementById('login-view').style.display = 'flex';
+    var notice = document.getElementById('login-config-notice');
+    var submitBtn = document.getElementById('btn-login-submit');
+    if (isSecretKeyConfigured()) {
+      notice.textContent = 'خطای امنیتی: کلید محرمانه سرور در فایل config.js قرار داده شده است. لطفاً فقط کلید عمومی (publishable/anon) را بگذارید.';
+      notice.classList.add('visible');
+      submitBtn.disabled = true;
+    } else if (!hasServerConfig()) {
+      notice.textContent = 'اتصال سرور (Supabase) هنوز در فایل config.js تنظیم نشده است. پس از ثبت آدرس پروژه، کلید عمومی و ساخت اولین کاربر در سرور، ورود فعال خواهد شد.';
+      notice.classList.add('visible');
+      submitBtn.disabled = true;
+    } else {
+      notice.textContent = '';
+      notice.classList.remove('visible');
+      submitBtn.disabled = false;
+    }
+
+    var errBox = document.getElementById('login-error');
+    if (errorMsg) {
+      errBox.textContent = errorMsg;
+      errBox.classList.add('visible');
+    } else {
+      errBox.textContent = '';
+      errBox.classList.remove('visible');
+    }
+  }
+
+  function showDashboardView() {
+    document.getElementById('login-view').style.display = 'none';
+    document.getElementById('dashboard-view').style.display = 'block';
+    updateHeaderBranding();
+    var disp = (currentProfile && (currentProfile.full_name || currentProfile.username)) || (session && session.email) || 'admin';
+    var roleLbl = (currentProfile && currentProfile.role === 'owner') ? ' (مدیر ارشد)' : '';
+    document.getElementById('admin-email-display').textContent = disp + roleLbl;
+    applyRolePermissions();
+  }
+
+  function handleUnauthorized(customMsg) {
+    saveSession(null);
+    currentProfile = null;
+    allExams = [];
+    closePreviewModal();
+    closeDeleteModal();
+    showLoginView(customMsg || 'نشست شما منقضی شده است. لطفاً دوباره وارد شوید.');
+  }
+
+  function handleLoginSubmit(e) {
+    e.preventDefault();
+    if (!hasServerConfig() || isSecretKeyConfigured()) return;
+
+    var rawId = document.getElementById('login-email').value.trim();
+    var email = normalizeLoginIdentifier(rawId);
+    var password = document.getElementById('login-password').value;
+    var errBox = document.getElementById('login-error');
+    var btn = document.getElementById('btn-login-submit');
+
+    errBox.classList.remove('visible');
+    if (!rawId || !password) {
+      errBox.textContent = 'لطفاً نام کاربری و رمز عبور را وارد کنید.';
+      errBox.classList.add('visible');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'در حال بررسی...';
+
+    fetch(apiBase() + '/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_CONFIG.publishableKey.trim(),
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ email: email, password: password })
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var json = null;
+        try { json = JSON.parse(t); } catch (ignore) {}
+        if (!r.ok) {
+          var msg = (json && (json.error_description || json.msg || json.message)) || '';
+          if (r.status === 400 || msg.toLowerCase().indexOf('invalid') !== -1) {
+            throw new Error('نام کاربری یا رمز عبور اشتباه است.');
+          }
+          throw new Error('خطا در ورود (HTTP ' + r.status + ')');
+        }
+        return json;
+      });
+    }).then(function (data) {
+      if (!data || !data.access_token) throw new Error('پاسخ معتبری از سرور دریافت نشد.');
+      saveSession({
+        access_token: data.access_token,
+        refresh_token: data.refresh_token || '',
+        user_id: (data.user && data.user.id) || '',
+        email: (data.user && data.user.email) || email,
+        expires_at: data.expires_at || (Math.floor(Date.now() / 1000) + (data.expires_in || 3600))
+      });
+      return fetchCallerProfile();
+    }).then(function () {
+      document.getElementById('login-password').value = '';
+      showDashboardView();
+      if (hasPerm('exams')) fetchExams();
+    }).catch(function (err) {
+      if (err && (err.message === 'NOT_AUTHORIZED' || err.message === 'USER_DISABLED')) {
+        var badTok = session && session.access_token;
+        saveSession(null);
+        currentProfile = null;
+        if (badTok) {
+          fetch(apiBase() + '/auth/v1/logout', {
+            method: 'POST',
+            headers: { apikey: SUPABASE_CONFIG.publishableKey.trim(), Authorization: 'Bearer ' + badTok }
+          }).catch(function () {});
+        }
+        errBox.textContent = err.message === 'USER_DISABLED'
+          ? 'حساب کاربری شما غیرفعال شده است.'
+          : 'حساب کاربری شما در لیست کاربران مجاز پنل ثبت نشده است.';
+      } else {
+        saveSession(null);
+        currentProfile = null;
+        errBox.textContent = (err && err.message === 'Failed to fetch')
+          ? 'ارتباط با سرور برقرار نشد. اینترنت یا آدرس سرور در config.js را بررسی کنید.'
+          : (err && err.message ? err.message : 'ورود انجام نشد.');
+      }
+      errBox.classList.add('visible');
+    }).finally(function () {
+      btn.disabled = !hasServerConfig() || isSecretKeyConfigured();
+      btn.textContent = 'ورود به پنل مدیریت';
+    });
+  }
+
+  function handleLogout() {
+    var tok = session && session.access_token;
+    saveSession(null);
+    currentProfile = null;
+    allExams = [];
+    if (tok && hasServerConfig()) {
+      fetch(apiBase() + '/auth/v1/logout', {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_CONFIG.publishableKey.trim(),
+          Authorization: 'Bearer ' + tok
+        }
+      }).catch(function () {});
+    }
+    showLoginView('');
+    showToast('از پنل مدیریت خارج شدید.', 'info');
+  }
+
+  /* ==================== DATA FETCH / RENDER ==================== */
+  function setListState(mode, title, msg) {
+    var stateBox = document.getElementById('exams-state-box');
+    var tableWrap = document.getElementById('desktop-table-wrap');
+    var mobList = document.getElementById('exams-mobile-list');
+
+    if (mode === 'data') {
+      stateBox.style.display = 'none';
+      tableWrap.style.display = '';
+      mobList.style.display = '';
+      return;
+    }
+
+    tableWrap.style.display = 'none';
+    mobList.style.display = 'none';
+    stateBox.style.display = 'block';
+    stateBox.textContent = '';
+
+    if (mode === 'loading') {
+      stateBox.appendChild(el('div', { className: 'spinner' }));
+    }
+    if (title) stateBox.appendChild(el('h3', { text: title }));
+    if (msg) stateBox.appendChild(el('p', { text: msg }));
+  }
+
+  function fetchExams() {
+    setListState('loading', 'در حال دریافت لیست آزمون‌ها...', '');
+    ensureValidToken().then(function () {
+      var url = apiBase() + '/rest/v1/' + encodeURIComponent(SUPABASE_CONFIG.table) +
+        '?select=*&order=created_at.desc';
+      return fetch(url, { method: 'GET', headers: authHeaders() });
+    }).then(function (r) {
+      if (r.status === 401 || r.status === 403) {
+        return r.text().then(function (t) {
+          if (r.status === 401) throw new Error('UNAUTHORIZED');
+          throw new Error('دسترسی خواندن برای این کاربر مجاز نیست. لطفاً پالیسی SELECT ادمین را در Supabase اجرا کنید. (' + t.slice(0, 80) + ')');
+        });
+      }
+      if (!r.ok) throw new Error('خطا در دریافت لیست (HTTP ' + r.status + ')');
+      return r.json();
+    }).then(function (rows) {
+      allExams = Array.isArray(rows) ? rows : [];
+      populateGradeFilter();
+      updateKpis();
+      renderFilteredExams();
+    }).catch(function (err) {
+      if (err && err.message === 'UNAUTHORIZED') {
+        handleUnauthorized();
+        return;
+      }
+      setListState('error', 'خطا در ارتباط با سرور', err && err.message ? err.message : 'لطفاً دوباره تلاش کنید.');
+    });
+  }
+
+  function populateGradeFilter() {
+    var sel = document.getElementById('filter-grade');
+    var currentVal = sel.value;
+    var grades = {};
+    for (var i = 0; i < allExams.length; i++) {
+      var g = (allExams[i].grade || '').trim();
+      if (g) grades[g] = true;
+    }
+    var list = Object.keys(grades).sort();
+    sel.textContent = '';
+    sel.appendChild(el('option', { value: '', text: 'همه پایه‌ها' }));
+    for (var j = 0; j < list.length; j++) {
+      sel.appendChild(el('option', { value: list[j], text: list[j] }));
+    }
+    if (grades[currentVal]) sel.value = currentVal;
+  }
+
+  function updateKpis() {
+    var today = new Date();
+    var todayCount = 0;
+    var subjects = {};
+    var totalQuestions = 0;
+    for (var i = 0; i < allExams.length; i++) {
+      var row = allExams[i];
+      if (isSameLocalDay(row.created_at, today)) todayCount++;
+      var s = (row.subject || '').trim();
+      if (s) subjects[s] = true;
+      totalQuestions += Number(row.question_count) || 0;
+    }
+    document.getElementById('stat-total-exams').textContent = formatDigits(allExams.length, 'fa');
+    document.getElementById('stat-today-exams').textContent = formatDigits(todayCount, 'fa');
+    document.getElementById('stat-unique-subjects').textContent = formatDigits(Object.keys(subjects).length, 'fa');
+    document.getElementById('stat-total-questions').textContent = formatDigits(totalQuestions, 'fa');
+  }
+
+  function getFilteredExams() {
+    var q = toEnglishDigits(document.getElementById('filter-search').value.trim().toLowerCase());
+    var grade = document.getElementById('filter-grade').value;
+    var sort = document.getElementById('filter-sort').value;
+
+    var filtered = allExams.filter(function (row) {
+      if (grade && (row.grade || '').trim() !== grade) return false;
+      if (!q) return true;
+      var hay = [
+        row.subject, row.grade, row.designer, row.exam_date, row.docx_filename, row.school_name
+      ].map(function (x) { return toEnglishDigits(String(x || '')).toLowerCase(); }).join(' ');
+      return hay.indexOf(q) !== -1;
+    });
+
+    filtered.sort(function (a, b) {
+      if (sort === 'oldest') return new Date(a.created_at || 0) - new Date(b.created_at || 0);
+      if (sort === 'subject') return String(a.subject || '').localeCompare(String(b.subject || ''), 'fa');
+      if (sort === 'exam_date') return String(a.exam_date || '').localeCompare(String(b.exam_date || ''));
+      return new Date(b.created_at || 0) - new Date(a.created_at || 0);
+    });
+
+    return filtered;
+  }
+
+  function renderFilteredExams() {
+    var rows = getFilteredExams();
+    var tbody = document.getElementById('exams-tbody');
+    var mobList = document.getElementById('exams-mobile-list');
+    tbody.textContent = '';
+    mobList.textContent = '';
+
+    if (allExams.length === 0) {
+      setListState('empty', 'هنوز هیچ آزمونی ارسال نشده است', 'به‌محض اینکه معلمان روی دکمه «ذخیره آزمون» کلیک کنند، آزمون‌ها اینجا نمایش داده می‌شوند.');
+      return;
+    }
+
+    if (rows.length === 0) {
+      setListState('empty', 'موردی با این فیلتر پیدا نشد', 'عبارت جستجو یا فیلتر پایه را تغییر دهید.');
+      return;
+    }
+
+    setListState('data');
+
+    rows.forEach(function (row, idx) {
+      var totalScore = roundScore(row.total_score);
+      var targetScore = roundScore(row.target_score || 20);
+      var isExact = Math.abs(totalScore - targetScore) < 1e-6 && targetScore > 0;
+      var scoreText = formatScore(totalScore, 'fa') + ' از ' + formatScore(targetScore, 'fa');
+      var dateTimeText = [
+        row.exam_date ? formatDigits(row.exam_date, 'fa') : '—',
+        row.exam_time ? formatDigits(row.exam_time, 'fa') : ''
+      ].filter(Boolean).join(' - ');
+      var qpText = formatDigits(row.question_count || 0, 'fa') + ' سوال / ' + formatDigits(row.page_count || 1, 'fa') + ' ص';
+
+      // Desktop Row
+      var tr = el('tr', null, [
+        el('td', null, [el('span', { className: 'row-num', text: formatDigits(idx + 1, 'fa') })]),
+        el('td', { className: 'subject-cell' }, [
+          el('span', { text: (row.subject || '').trim() || 'بدون نام درس' }),
+          row.docx_filename ? el('span', { className: 'filename-sub', text: row.docx_filename, title: row.docx_filename }) : null
+        ]),
+        el('td', null, [el('span', { className: 'badge badge-grade', text: (row.grade || '').trim() || '—' })]),
+        el('td', { text: (row.designer || '').trim() || '—' }),
+        el('td', { style: { whiteSpace: 'nowrap' } }, [
+          row.exam_date ? el('span', { className: 'ltr-token', text: formatDigits(row.exam_date, 'fa') }) : el('span', { text: '—' }),
+          row.exam_time ? el('span', { style: { color: 'var(--text-soft)', margin: '0 4px' }, text: '|' }) : null,
+          row.exam_time ? el('span', { className: 'ltr-token', text: formatDigits(row.exam_time, 'fa') }) : null
+        ]),
+        el('td', { style: { whiteSpace: 'nowrap' }, text: qpText }),
+        el('td', null, [el('span', { className: 'badge ' + (isExact ? 'badge-ok' : 'badge-warn'), text: scoreText })]),
+        el('td', { style: { whiteSpace: 'nowrap', fontSize: '12px', color: 'var(--text-soft)' }, text: formatDateTimeFa(row.created_at) }),
+        el('td', null, [
+          el('div', { className: 'actions-cell' }, [
+            el('button', {
+              type: 'button',
+              className: 'btn btn-soft btn-sm',
+              disabled: !row.json_path,
+              text: 'مشاهده / PDF',
+              onClick: function () { openExamPreview(row); }
+            }),
+            el('button', {
+              type: 'button',
+              className: 'btn btn-teal-soft btn-sm',
+              disabled: !row.docx_path,
+              text: 'Word',
+              onClick: function () { downloadStorageFile(row.docx_path, row.docx_filename || 'exam.docx'); }
+            }),
+            el('button', {
+              type: 'button',
+              className: 'btn btn-secondary btn-sm',
+              disabled: !row.json_path,
+              text: 'JSON',
+              onClick: function () {
+                var jName = (row.docx_filename || 'exam.docx').replace(/\.docx$/i, '') + '.json';
+                downloadStorageFile(row.json_path, jName);
+              }
+            }),
+            el('button', {
+              type: 'button',
+              className: 'btn btn-danger-outline btn-sm',
+              text: 'حذف',
+              onClick: function () { openDeleteModal(row); }
+            })
+          ])
+        ])
+      ]);
+      tbody.appendChild(tr);
+
+      // Mobile Card
+      var card = el('div', { className: 'm-exam-card' }, [
+        el('div', { className: 'm-exam-top' }, [
+          el('div', null, [
+            el('h3', { className: 'm-exam-title', text: formatDigits(idx + 1, 'fa') + '. ' + ((row.subject || '').trim() || 'بدون نام درس') }),
+            el('div', { style: { fontSize: '11.5px', color: 'var(--text-soft)', marginTop: '2px' }, text: formatDateTimeFa(row.created_at) })
+          ]),
+          el('span', { className: 'badge ' + (isExact ? 'badge-ok' : 'badge-warn'), text: scoreText })
+        ]),
+        el('div', { className: 'm-exam-meta' }, [
+          el('span', { className: 'm-chip', text: 'پایه: ' + ((row.grade || '').trim() || '—') }),
+          el('span', { className: 'm-chip', text: 'طراح: ' + ((row.designer || '').trim() || '—') }),
+          el('span', { className: 'm-chip', text: qpText }),
+          row.exam_date ? el('span', { className: 'm-chip ltr-token', text: dateTimeText }) : null
+        ]),
+        el('div', { className: 'm-exam-actions' }, [
+          el('button', {
+            type: 'button',
+            className: 'btn btn-soft btn-sm',
+            disabled: !row.json_path,
+            text: 'مشاهده / PDF',
+            onClick: function () { openExamPreview(row); }
+          }),
+          el('button', {
+            type: 'button',
+            className: 'btn btn-teal-soft btn-sm',
+            disabled: !row.docx_path,
+            text: 'دانلود Word',
+            onClick: function () { downloadStorageFile(row.docx_path, row.docx_filename || 'exam.docx'); }
+          }),
+          el('button', {
+            type: 'button',
+            className: 'btn btn-secondary btn-sm',
+            disabled: !row.json_path,
+            text: 'دانلود JSON',
+            onClick: function () {
+              var jName = (row.docx_filename || 'exam.docx').replace(/\.docx$/i, '') + '.json';
+              downloadStorageFile(row.json_path, jName);
+            }
+          }),
+          el('button', {
+            type: 'button',
+            className: 'btn btn-danger-outline btn-sm',
+            text: 'حذف آزمون',
+            onClick: function () { openDeleteModal(row); }
+          })
+        ])
+      ]);
+      mobList.appendChild(card);
+    });
+  }
+
+  /* ==================== PRIVATE STORAGE DOWNLOAD & DELETE ==================== */
+  function fetchPrivateBlob(pathStr) {
+    return ensureValidToken().then(function () {
+      var url = apiBase() + '/storage/v1/object/authenticated/' +
+        encodeURIComponent(SUPABASE_CONFIG.bucket) + '/' + encodeStoragePath(pathStr);
+      return fetch(url, { method: 'GET', headers: authHeaders() });
+    }).then(function (r) {
+      if (r.status === 401) throw new Error('UNAUTHORIZED');
+      if (!r.ok) throw new Error('دانلود فایل ناموفق بود (HTTP ' + r.status + ')');
+      return r.blob();
+    });
+  }
+
+  function downloadStorageFile(pathStr, filename) {
+    if (!pathStr) return;
+    showToast('در حال آماده‌سازی فایل...', 'info');
+    fetchPrivateBlob(pathStr).then(function (blob) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename || 'file';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        if (a.parentNode) a.parentNode.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 500);
+      showToast('فایل با موفقیت دانلود شد.', 'success');
+    }).catch(function (err) {
+      if (err && err.message === 'UNAUTHORIZED') handleUnauthorized();
+      else showToast(err && err.message ? err.message : 'خطا در دانلود فایل.', 'error');
+    });
+  }
+
+  function openDeleteModal(row) {
+    pendingDeleteRow = row;
+    var label = ((row.subject || 'بدون نام') + ' – پایه ' + (row.grade || '—'));
+    document.getElementById('delete-modal-message').textContent =
+      'آیا از حذف آزمون «' + label + '» به‌همراه فایل‌های Word و JSON آن مطمئن هستید؟ این عمل قابل بازگشت نیست.';
+    document.getElementById('delete-modal').classList.add('open');
+  }
+
+  function closeDeleteModal() {
+    pendingDeleteRow = null;
+    document.getElementById('delete-modal').classList.remove('open');
+  }
+
+  function confirmDeleteExam() {
+    var row = pendingDeleteRow;
+    if (!row) return;
+    var btn = document.getElementById('delete-confirm');
+    btn.disabled = true;
+
+    var prefixes = [];
+    if (row.docx_path) prefixes.push(row.docx_path);
+    if (row.json_path) prefixes.push(row.json_path);
+
+    ensureValidToken().then(function () {
+      var delRowUrl = apiBase() + '/rest/v1/' + encodeURIComponent(SUPABASE_CONFIG.table) +
+        '?id=eq.' + encodeURIComponent(row.id);
+      return fetch(delRowUrl, { method: 'DELETE', headers: authHeaders() });
+    }).then(function (r) {
+      if (r.status === 401) throw new Error('UNAUTHORIZED');
+      if (!r.ok) throw new Error('حذف ردیف انجام نشد (HTTP ' + r.status + ')');
+      if (prefixes.length === 0) return null;
+      return fetch(apiBase() + '/storage/v1/object/' + encodeURIComponent(SUPABASE_CONFIG.bucket), {
+        method: 'DELETE',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ prefixes: prefixes })
+      });
+    }).then(function (rDelStorage) {
+      var storageWarn = rDelStorage && !rDelStorage.ok && rDelStorage.status !== 404;
+      allExams = allExams.filter(function (x) { return x.id !== row.id; });
+      populateGradeFilter();
+      updateKpis();
+      renderFilteredExams();
+      closeDeleteModal();
+      if (storageWarn) {
+        showToast('ردیف حذف شد، اما حذف فایل از Storage انجام نشد (پالیسی DELETE روی storage.objects را چک کنید).', 'warn');
+      } else {
+        showToast('آزمون حذف شد.', 'success');
+      }
+    }).catch(function (err) {
+      if (err && err.message === 'UNAUTHORIZED') handleUnauthorized();
+      else showToast(err && err.message ? err.message : 'خطا در حذف آزمون.', 'error');
+    }).finally(function () {
+      btn.disabled = false;
+    });
+  }
+
+  /* ==================== EXACT A4 PREVIEW & PRINT ==================== */
+  function buildHeaderColGroup() {
+    var widths = ['24.1%', '7.9%', '11.2%', '23.3%', '7.6%', '5.6%', '3.5%', '6.5%', '1.9%', '8.4%'];
+    var cg = el('colgroup');
+    for (var i = 0; i < widths.length; i++) cg.appendChild(el('col', { style: { width: widths[i] } }));
+    return cg;
+  }
+
+  function buildExamHeaderBlock(meta, pageNumber, totalPages) {
+    var m = meta || {};
+    var shared = loadSharedSettings();
+    var ds = m.digitStyle === 'en' ? 'en' : 'fa';
+    var districtText = (m.district || shared.districtName || '').trim();
+    var schoolText = (m.schoolName || (activePreviewRow && activePreviewRow.school_name) || shared.schoolName || '').trim();
+    var gradeText = m.grade ? formatDigits(String(m.grade).trim(), ds) : '';
+    var subjectText = m.subject ? formatDigits(String(m.subject).trim(), ds) : '';
+    var dateText = m.date ? formatDigits(String(m.date).trim(), ds) : '';
+    var timeText = m.time ? formatDigits(String(m.time).trim(), ds) : '';
+    var durationText = m.duration ? formatDigits(String(m.duration).trim(), ds) : '';
+
+    var tbody = el('tbody', null, [
+      el('tr', null, [
+        el('td', { colspan: '2', className: 'sep-double cell-right' }, [el('span', { className: 'hdr-label', text: 'نام:' })]),
+        el('td', { colspan: '2', className: 'sep-thick hdr-besme', text: 'باسمه تعالی' }),
+        el('td', { className: 'cell-right cell-nowrap' }, [el('span', { className: 'hdr-label', text: 'پایه:' })]),
+        el('td', { colspan: '2', className: 'cell-center cell-bold', text: gradeText }),
+        el('td', { colspan: '2', className: 'cell-center cell-nowrap' }, [el('span', { className: 'hdr-label', text: 'کلاس:' })]),
+        el('td', { className: 'no-bl', text: '' })
+      ]),
+      el('tr', null, [
+        el('td', { colspan: '2', className: 'sep-double cell-right' }, [el('span', { className: 'hdr-label', text: 'نام خانوادگی:' })]),
+        el('td', { colspan: '2', className: 'sep-thick hdr-org-title', text: districtText ? formatDigits(districtText, ds) : 'مدیریت آموزش و پرورش' }),
+        el('td', { colspan: '2', className: 'cell-right cell-nowrap' }, [el('span', { className: 'hdr-label', text: 'تاریخ امتحان:' })]),
+        el('td', { colspan: '4', className: 'no-bl cell-center cell-bold' }, [dateText ? el('span', { className: 'ltr-token', text: dateText }) : ''])
+      ]),
+      el('tr', null, [
+        el('td', { colspan: '2', className: 'sep-double cell-right' }, [el('span', { className: 'hdr-label', text: 'نام پدر:' })]),
+        el('td', { className: 'cell-center hdr-school-sub', text: 'آموزشگاه:' }),
+        el('td', { className: 'sep-thick cell-center cell-bold', style: { fontSize: '8.8pt' }, text: schoolText ? formatDigits(schoolText, ds) : '' }),
+        el('td', { colspan: '2', className: 'cell-right cell-nowrap' }, [el('span', { className: 'hdr-label', text: 'ساعت برگزاری:' })]),
+        el('td', { colspan: '4', className: 'no-bl cell-center cell-bold' }, [timeText ? el('span', { className: 'ltr-token', text: timeText }) : ''])
+      ]),
+      el('tr', null, [
+        el('td', { colspan: '2', className: 'sep-double cell-right' }, [el('span', { className: 'hdr-label', text: 'شماره دانش‌آموزی:' })]),
+        el('td', { colspan: '2', className: 'sep-thick hdr-stamp', text: 'محل مهر آموزشگاه' }),
+        el('td', { colspan: '2', className: 'cell-right cell-nowrap' }, [el('span', { className: 'hdr-label', text: 'مدت امتحان:' })]),
+        el('td', { colspan: '2', className: 'cell-center cell-bold' }, [durationText ? el('span', { className: 'ltr-token', text: durationText }) : '']),
+        el('td', { colspan: '2', className: 'no-bl cell-center cell-bold cell-nowrap', text: 'دقیقه' })
+      ]),
+      el('tr', null, [
+        el('td', { colspan: '2', className: 'sep-double cell-right' }, [
+          el('span', { className: 'hdr-label', text: 'نام درس:' }),
+          subjectText ? el('span', { className: 'hdr-value-inline', text: subjectText }) : ''
+        ]),
+        el('td', { colspan: '2', className: 'sep-thick hdr-page-info' }, ['شماره صفحه: ', el('span', { className: 'ltr-token', text: formatDigits(pageNumber, ds) })]),
+        el('td', { colspan: '6', className: 'no-bl hdr-page-info' }, ['تعداد صفحه: ', el('span', { className: 'ltr-token', text: formatDigits(totalPages, ds) })])
+      ]),
+      el('tr', null, [
+        el('td', { colspan: '1', className: 'hdr-score-cell' }, [el('span', { className: 'hdr-label', text: 'نمره با عدد:' })]),
+        el('td', { colspan: '9', className: 'no-bl hdr-score-cell' }, [el('span', { className: 'hdr-label', text: 'نمره با حروف:' })])
+      ])
+    ]);
+
+    return el('div', { className: 'exam-header-frame' }, [
+      el('table', { className: 'exam-header-table' }, [buildHeaderColGroup(), tbody])
+    ]);
+  }
+
+  function buildQuestionRow(q, rowNumber, ds) {
+    var scoreVal = getQuestionScore(q);
+    var content = [];
+
+    if (q.type === 'descriptive') {
+      content.push(el('p', { className: 'q-text', text: q.text || '' }));
+      var linesWrap = el('div', { className: 'q-answer-lines' });
+      var lc = clampInt(q.lines, 1, 15, 3);
+      for (var i = 0; i < lc; i++) linesWrap.appendChild(el('div', { className: 'q-answer-line' }));
+      content.push(linesWrap);
+    } else if (q.type === 'mcq') {
+      content.push(el('p', { className: 'q-text', text: q.text || '' }));
+      var cols = [1, 2, 4].indexOf(Number(q.layout)) !== -1 ? Number(q.layout) : 2;
+      var grid = el('div', { className: 'q-mcq-grid cols-' + cols });
+      for (var m = 0; m < 4; m++) {
+        grid.appendChild(el('div', { className: 'q-mcq-opt' }, [
+          el('span', { className: 'q-mcq-opt-key', text: MCQ_LABELS[m] + ')' }),
+          el('span', { text: (q.options && q.options[m]) || '' })
+        ]));
+      }
+      content.push(grid);
+    } else if (q.type === 'fill') {
+      content.push(el('p', { className: 'q-text is-fill', text: q.text || '' }));
+    } else if (q.type === 'short') {
+      var titleText = (q.text && String(q.text).trim()) ? String(q.text).trim() : DEFAULT_SHORT_TITLE;
+      var heading = titleText.indexOf('جواب کوتاه') !== -1 ? titleText : 'جواب کوتاه — ' + titleText;
+      content.push(el('p', { className: 'q-sa-title', text: heading }));
+      var saList = el('div', { className: 'q-sa-list' });
+      var subs = Array.isArray(q.subQuestions) ? q.subQuestions : [];
+      for (var s = 0; s < subs.length; s++) {
+        var sub = subs[s];
+        var kids = [
+          el('span', { className: 'q-sa-key', text: getSubLabel(s, q.shortNumbering, ds) }),
+          el('span', { text: (sub && sub.text) || '' }),
+          el('span', { className: 'q-sa-blank', text: BLANK_DOTS })
+        ];
+        if (q.shortScoreMode === 'individual' && roundScore(sub && sub.score) > 0) {
+          kids.push(el('span', { className: 'q-sa-mini-score' }, [
+            '(', el('span', { className: 'ltr-token', text: formatScore(sub.score, ds) }), ')'
+          ]));
+        }
+        saList.appendChild(el('div', { className: 'q-sa-item' }, kids));
+      }
+      content.push(saList);
+    }
+
+    return el('tr', null, [
+      el('td', { className: 'q-num-cell' }, [el('span', { className: 'ltr-token', text: formatDigits(rowNumber, ds) })]),
+      el('td', { className: 'q-content-cell' }, content),
+      el('td', { className: 'q-score-cell' }, [el('span', { className: 'ltr-token', text: formatScore(scoreVal, ds) })])
+    ]);
+  }
+
+  function buildQuestionsTableHeader() {
+    return {
+      colgroup: el('colgroup', null, [
+        el('col', { className: 'col-num' }),
+        el('col', { className: 'col-q' }),
+        el('col', { className: 'col-score' })
+      ]),
+      thead: el('thead', null, [
+        el('tr', null, [
+          el('th', { text: 'ردیف' }),
+          el('th', { text: 'سوالات' }),
+          el('th', { text: 'بارم' })
+        ])
+      ])
+    };
+  }
+
+  function buildExamFooter(meta) {
+    var designer = (meta && meta.designer ? String(meta.designer).trim() : '');
+    return el('div', {
+      className: 'exam-footer',
+      text: 'با آرزوی توفیق .......... طراح سوال:' + (designer ? ' ' + designer : '')
+    });
+  }
+
+  function paginateAndBuildPages(meta, questions) {
+    var ds = (meta && meta.digitStyle === 'en') ? 'en' : 'fa';
+    var qs = Array.isArray(questions) ? questions : [];
+    var pages = [];
+
+    if (qs.length === 0) {
+      pages = [[]];
+    } else {
+      var measureRoot = document.getElementById('measure-root');
+      measureRoot.textContent = '';
+
+      var shHdr = buildExamHeaderBlock(meta, 1, 1);
+      var shParts = buildQuestionsTableHeader();
+      var shTbody = el('tbody');
+      var shTbl = el('table', { className: 'exam-q-table' }, [shParts.colgroup, shParts.thead, shTbody]);
+      var shFtr = buildExamFooter(meta);
+      var shPage = el('div', { className: 'a4-page' }, [shHdr, el('div', { className: 'exam-body-wrap' }, [shTbl]), shFtr]);
+      measureRoot.appendChild(shPage);
+
+      var rowEls = [];
+      for (var i = 0; i < qs.length; i++) {
+        var rEl = buildQuestionRow(qs[i], i + 1, ds);
+        shTbody.appendChild(rEl);
+        rowEls.push(rEl);
+      }
+
+      var cs = window.getComputedStyle(shPage);
+      var innerH = shPage.getBoundingClientRect().height - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+      var hdrH = shHdr.getBoundingClientRect().height;
+      var theadH = shParts.thead.getBoundingClientRect().height;
+      var ftrH = shFtr.getBoundingClientRect().height;
+
+      var availNoFooter = Math.max(80, innerH - hdrH - theadH - 6);
+      var availWithFooter = Math.max(80, innerH - hdrH - theadH - ftrH - 6);
+
+      var cur = [];
+      var used = 0;
+      for (var j = 0; j < qs.length; j++) {
+        var rh = rowEls[j].getBoundingClientRect().height;
+        if (cur.length > 0 && used + rh > availNoFooter) {
+          pages.push(cur);
+          cur = [];
+          used = 0;
+        }
+        cur.push({ question: qs[j], number: j + 1, height: rh });
+        used += rh;
+      }
+      if (cur.length > 0) pages.push(cur);
+
+      while (pages.length > 0) {
+        var lp = pages[pages.length - 1];
+        var lUsed = 0;
+        for (var k = 0; k < lp.length; k++) lUsed += lp[k].height;
+        if (lUsed <= availWithFooter || lp.length <= 1) break;
+        pages.push([lp.pop()]);
+      }
+      measureRoot.textContent = '';
+    }
+
+    var total = pages.length;
+    return pages.map(function (pageRows, idx) {
+      var parts = buildQuestionsTableHeader();
+      var tbody = el('tbody');
+      if (qs.length === 0) {
+        tbody.appendChild(el('tr', null, [
+          el('td', { className: 'q-num-cell', text: '' }),
+          el('td', { className: 'q-content-cell', text: '' }),
+          el('td', { className: 'q-score-cell', text: '' })
+        ]));
+      } else {
+        for (var r = 0; r < pageRows.length; r++) {
+          tbody.appendChild(buildQuestionRow(pageRows[r].question, pageRows[r].number, ds));
+        }
+      }
+      var children = [
+        buildExamHeaderBlock(meta, idx + 1, total),
+        el('div', { className: 'exam-body-wrap' }, [
+          el('table', { className: 'exam-q-table' }, [parts.colgroup, parts.thead, tbody])
+        ])
+      ];
+      // Footer appears ONLY on the last page
+      if (idx + 1 === total) children.push(buildExamFooter(meta));
+      return el('div', { className: 'a4-page' }, children);
+    });
+  }
+
+  function applyPreviewModalScale() {
+    var body = document.getElementById('preview-modal-body');
+    var boxes = body.querySelectorAll('.a4-scale-box');
+    if (boxes.length === 0) return;
+    var first = boxes[0].querySelector('.a4-page');
+    if (!first) return;
+    var pw = first.offsetWidth || 794;
+    var ph = first.offsetHeight || 1121;
+    var availW = Math.max(200, body.clientWidth - (window.innerWidth <= 600 ? 16 : 36));
+    var scale = Math.min(1, availW / pw);
+    for (var i = 0; i < boxes.length; i++) {
+      var box = boxes[i];
+      var pg = box.querySelector('.a4-page');
+      box.style.width = Math.round(pw * scale) + 'px';
+      box.style.height = Math.round(ph * scale) + 'px';
+      pg.style.transform = 'scale(' + scale.toFixed(4) + ')';
+      pg.style.transformOrigin = 'top right';
+      pg.style.position = 'absolute';
+      pg.style.top = '0';
+      pg.style.right = '0';
+    }
+  }
+
+  function renderPreviewIntoModalAndPrint(meta, questions) {
+    var body = document.getElementById('preview-modal-body');
+    var printRoot = document.getElementById('print-root');
+    body.textContent = '';
+    printRoot.textContent = '';
+
+    var pageEls = paginateAndBuildPages(meta, questions);
+    var total = pageEls.length;
+    var ds = (meta && meta.digitStyle === 'en') ? 'en' : 'fa';
+
+    for (var i = 0; i < total; i++) {
+      var scaleBox = el('div', { className: 'a4-scale-box' }, [pageEls[i]]);
+      body.appendChild(el('div', { className: 'preview-page-unit' }, [
+        el('div', { className: 'preview-page-label', text: 'صفحه ' + formatDigits(i + 1, ds) + ' از ' + formatDigits(total, ds) }),
+        scaleBox
+      ]));
+    }
+
+    var printPages = paginateAndBuildPages(meta, questions);
+    for (var p = 0; p < printPages.length; p++) printRoot.appendChild(printPages[p]);
+
+    setTimeout(applyPreviewModalScale, 20);
+  }
+
+  function openExamPreview(row) {
+    activePreviewRow = row;
+    previewDraft = null;
+    document.getElementById('preview-modal-title').textContent =
+      'پیش‌نمایش: ' + ((row.subject || '').trim() || 'بدون نام درس') + (row.grade ? ' – پایه ' + row.grade : '');
+    document.getElementById('preview-docx-btn').disabled = !row.docx_path;
+    document.getElementById('preview-print-btn').disabled = true;
+
+    var body = document.getElementById('preview-modal-body');
+    body.textContent = '';
+    body.appendChild(el('div', { className: 'state-box', style: { background: '#fff', borderRadius: '12px', width: '100%', maxWidth: '460px' } }, [
+      el('div', { className: 'spinner' }),
+      el('h3', { text: 'در حال دریافت برگه امتحان...' })
+    ]));
+    document.getElementById('preview-modal').classList.add('open');
+
+    fetchPrivateBlob(row.json_path).then(function (blob) {
+      return blob.text();
+    }).then(function (txt) {
+      var parsed = JSON.parse(txt);
+      previewDraft = parsed;
+      document.getElementById('preview-print-btn').disabled = false;
+      renderPreviewIntoModalAndPrint(parsed.meta || {}, parsed.questions || []);
+    }).catch(function (err) {
+      if (err && err.message === 'UNAUTHORIZED') {
+        handleUnauthorized();
+        return;
+      }
+      body.textContent = '';
+      body.appendChild(el('div', { className: 'state-box', style: { background: '#fff', borderRadius: '12px', width: '100%', maxWidth: '460px' } }, [
+        el('h3', { text: 'خطا در نمایش برگه' }),
+        el('p', { text: err && err.message ? err.message : 'فایل JSON قابل خواندن نبود.' })
+      ]));
+    });
+  }
+
+  function closePreviewModal() {
+    activePreviewRow = null;
+    previewDraft = null;
+    document.getElementById('preview-modal').classList.remove('open');
+  }
+
+  /* ==================== EVENTS & INIT ==================== */
+  document.getElementById('login-form').addEventListener('submit', handleLoginSubmit);
+  document.getElementById('btn-toggle-pw').addEventListener('click', function () {
+    var inp = document.getElementById('login-password');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  });
+  document.getElementById('btn-refresh').addEventListener('click', function () {
+    if (activeSuiteTab === 'users') fetchUsersList();
+    else if (activeSuiteTab === 'settings') fetchPortalSettings();
+    else if (activeSuiteTab === 'exams') fetchExams();
+    else if (activeSuiteTab === 'seating' || activeSuiteTab === 'schedule') syncSettingsToIframe(activeSuiteTab);
+  });
+  document.getElementById('btn-logout').addEventListener('click', handleLogout);
+
+  document.getElementById('filter-search').addEventListener('input', renderFilteredExams);
+  document.getElementById('filter-grade').addEventListener('change', renderFilteredExams);
+  document.getElementById('filter-sort').addEventListener('change', renderFilteredExams);
+  document.getElementById('btn-reset-filters').addEventListener('click', function () {
+    document.getElementById('filter-search').value = '';
+    document.getElementById('filter-grade').value = '';
+    document.getElementById('filter-sort').value = 'newest';
+    renderFilteredExams();
+  });
+
+  document.getElementById('preview-modal-close').addEventListener('click', closePreviewModal);
+  document.getElementById('preview-modal').addEventListener('click', function (e) {
+    if (e.target === this) closePreviewModal();
+  });
+  document.getElementById('preview-print-btn').addEventListener('click', function () {
+    if (!previewDraft) return;
+    renderPreviewIntoModalAndPrint(previewDraft.meta || {}, previewDraft.questions || []);
+    setTimeout(function () { window.print(); }, 80);
+  });
+  document.getElementById('preview-docx-btn').addEventListener('click', function () {
+    if (activePreviewRow && activePreviewRow.docx_path) {
+      downloadStorageFile(activePreviewRow.docx_path, activePreviewRow.docx_filename || 'exam.docx');
+    }
+  });
+
+  document.getElementById('delete-modal-close').addEventListener('click', closeDeleteModal);
+  document.getElementById('delete-cancel').addEventListener('click', closeDeleteModal);
+  document.getElementById('delete-confirm').addEventListener('click', confirmDeleteExam);
+  document.getElementById('delete-modal').addEventListener('click', function (e) {
+    if (e.target === this) closeDeleteModal();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closePreviewModal();
+      closeDeleteModal();
+    }
+  });
+
+  window.addEventListener('resize', function () {
+    if (document.getElementById('preview-modal').classList.contains('open')) {
+      applyPreviewModalScale();
+    }
+  });
+
+
+  /* ==================== USER MANAGEMENT (VIA SECURE EDGE FUNCTION) ==================== */
+  function callAdminUsersFn(payload) {
+    var fnUrl = '';
+    return ensureValidToken().then(function () {
+      fnUrl = apiBase() + '/functions/v1/' + encodeURIComponent(SUPABASE_CONFIG.adminUsersFunction);
+      return fetch(fnUrl, {
+        method: 'POST',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify(payload)
+      });
+    }).catch(function (netErr) {
+      if (netErr && netErr.message === 'UNAUTHORIZED') throw netErr;
+      throw new Error('ارتباط با آدرس مدیریت کاربران برقرار نشد (' + fnUrl + '). مطمئن شوید فایل config.js به‌روز آپلود شده و کش مرورگر پاک شده است.');
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var json = null;
+        try { json = JSON.parse(t); } catch (ignore) {}
+        if (r.status === 401) throw new Error('UNAUTHORIZED');
+        if (!r.ok || (json && json.error)) {
+          throw new Error((json && json.error) || ('خطای سرور مدیریت کاربران (HTTP ' + r.status + ')'));
+        }
+        return json || {};
+      });
+    });
+  }
+
+  function setUsersState(mode, title, msg) {
+    var box = document.getElementById('users-state-box');
+    var wrap = document.getElementById('users-table-wrap');
+    if (mode === 'data') {
+      box.style.display = 'none';
+      wrap.style.display = '';
+      return;
+    }
+    wrap.style.display = 'none';
+    box.style.display = 'block';
+    box.textContent = '';
+    if (mode === 'loading') box.appendChild(el('div', { className: 'spinner' }));
+    if (title) box.appendChild(el('h3', { text: title }));
+    if (msg) box.appendChild(el('p', { text: msg }));
+  }
+
+  function formatPermBadges(perms, role) {
+    if (role === 'owner') return 'همه بخش‌ها';
+    var p = perms || {};
+    var out = [];
+    if (p.exams) out.push('آزمون‌ها');
+    if (p.seating) out.push('حوزه و کارت');
+    if (p.schedule) out.push('برنامه و ابلاغ');
+    return out.length ? out.join('، ') : '—';
+  }
+
+  function fetchUsersList() {
+    if (!currentProfile || currentProfile.role !== 'owner') return;
+    setUsersState('loading', 'در حال دریافت لیست کاربران...', '');
+    callAdminUsersFn({ action: 'list' }).then(function (res) {
+      var list = Array.isArray(res.users) ? res.users : [];
+      var tbody = document.getElementById('users-tbody');
+      tbody.textContent = '';
+      if (!list.length) {
+        setUsersState('empty', 'کاربری ثبت نشده است', '');
+        return;
+      }
+      setUsersState('data');
+      list.forEach(function (u, idx) {
+        var isSelf = currentProfile && u.user_id === currentProfile.user_id;
+        tbody.appendChild(el('tr', null, [
+          el('td', { text: formatDigits(idx + 1, 'fa') }),
+          el('td', null, [el('span', { className: 'input-ltr', style: { display: 'inline-block', fontWeight: '700' }, text: u.username || u.email || '—' })]),
+          el('td', { text: u.full_name || '—' }),
+          el('td', null, [el('span', { className: 'role-badge' + (u.role === 'owner' ? ' is-owner' : ''), text: u.role === 'owner' ? 'مدیر ارشد' : 'همکار مجاز' })]),
+          el('td', { text: formatPermBadges(u.permissions, u.role) }),
+          el('td', null, [el('span', { className: 'status-badge ' + (u.is_active ? 'is-active' : 'is-inactive'), text: u.is_active ? 'فعال' : 'غیرفعال' })]),
+          el('td', null, [
+            el('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, [
+              el('button', {
+                type: 'button',
+                className: 'btn btn-secondary btn-sm',
+                disabled: isSelf,
+                text: u.is_active ? 'غیرفعال‌سازی' : 'فعال‌سازی',
+                onClick: function () { toggleUserActive(u); }
+              }),
+              el('button', {
+                type: 'button',
+                className: 'btn btn-danger-outline btn-sm',
+                disabled: isSelf,
+                text: 'حذف',
+                onClick: function () { deleteUserAccount(u); }
+              })
+            ])
+          ])
+        ]));
+      });
+    }).catch(function (err) {
+      if (err && err.message === 'UNAUTHORIZED') { handleUnauthorized(); return; }
+      setUsersState('error', 'دریافت کاربران انجام نشد', err && err.message ? err.message : 'مطمئن شوید Edge Function با نام admin-users منتشر شده است.');
+    });
+  }
+
+  function generateStrongPassword() {
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%';
+    var bytes = new Uint8Array(14);
+    crypto.getRandomValues(bytes);
+    var out = '';
+    for (var i = 0; i < bytes.length; i++) out += chars[bytes[i] % chars.length];
+    if (!/[A-Za-z]/.test(out)) out = 'A' + out.slice(1);
+    if (!/[0-9]/.test(out)) out = out.slice(0, -1) + '7';
+    return out;
+  }
+
+  function handleCreateUserSubmit(e) {
+    e.preventDefault();
+    var username = document.getElementById('new-user-username').value.trim();
+    var fullName = document.getElementById('new-user-fullname').value.trim();
+    var password = document.getElementById('new-user-password').value;
+    var role = document.getElementById('new-user-role').value === 'owner' ? 'owner' : 'staff';
+    var perms = {
+      exams: document.getElementById('perm-exams').checked,
+      seating: document.getElementById('perm-seating').checked,
+      schedule: document.getElementById('perm-schedule').checked
+    };
+    var errBox = document.getElementById('create-user-error');
+    var credBox = document.getElementById('created-cred-box');
+    var btn = document.getElementById('btn-create-user-submit');
+
+    errBox.classList.remove('visible');
+    credBox.classList.remove('visible');
+    credBox.textContent = '';
+
+    if (!username || username.length < 3) {
+      errBox.textContent = 'نام کاربری باید حداقل ۳ کاراکتر باشد.';
+      errBox.classList.add('visible');
+      return;
+    }
+    if (!password || password.length < 10 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
+      errBox.textContent = 'رمز عبور باید حداقل ۱۰ کاراکتر و شامل حداقل یک حرف انگلیسی و یک عدد باشد.';
+      errBox.classList.add('visible');
+      return;
+    }
+    if (role === 'staff' && !perms.exams && !perms.seating && !perms.schedule) {
+      errBox.textContent = 'حداقل یک بخش مجاز برای کاربر انتخاب کنید.';
+      errBox.classList.add('visible');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'در حال ایجاد...';
+    callAdminUsersFn({
+      action: 'create',
+      username: username,
+      full_name: fullName,
+      password: password,
+      role: role,
+      permissions: role === 'owner' ? { exams: true, seating: true, schedule: true } : perms
+    }).then(function (res) {
+      var createdUser = (res.user && (res.user.username || res.user.email)) || username;
+      credBox.appendChild(el('div', { style: { fontWeight: '800', marginBottom: '6px' }, text: '✓ کاربر جدید با موفقیت ساخته شد. این اطلاعات ورود را همین الان ذخیره کنید (رمز عبور دوباره نمایش داده نمی‌شود):' }));
+      credBox.appendChild(el('div', null, ['نام کاربری: ', el('span', { className: 'cred-mono', text: createdUser })]));
+      credBox.appendChild(el('div', null, ['رمز عبور: ', el('span', { className: 'cred-mono', text: password })]));
+      credBox.appendChild(el('button', {
+        type: 'button',
+        className: 'btn btn-secondary btn-sm',
+        style: { marginTop: '8px' },
+        text: 'کپی مشخصات ورود',
+        onClick: function () {
+          var txt = 'نام کاربری: ' + createdUser + '\nرمز عبور: ' + password;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () { showToast('مشخصات ورود کپی شد.', 'success'); }).catch(function () {});
+          }
+        }
+      }));
+      credBox.classList.add('visible');
+      document.getElementById('new-user-username').value = '';
+      document.getElementById('new-user-fullname').value = '';
+      document.getElementById('new-user-password').value = '';
+      document.getElementById('new-user-password').type = 'password';
+      showToast('کاربر جدید ایجاد شد.', 'success');
+      fetchUsersList();
+    }).catch(function (err) {
+      if (err && err.message === 'UNAUTHORIZED') { handleUnauthorized(); return; }
+      errBox.textContent = err && err.message ? err.message : 'ایجاد کاربر انجام نشد.';
+      errBox.classList.add('visible');
+    }).finally(function () {
+      btn.disabled = false;
+      btn.textContent = 'ایجاد کاربر جدید';
+    });
+  }
+
+  function toggleUserActive(u) {
+    callAdminUsersFn({ action: 'toggle', user_id: u.user_id, is_active: !u.is_active }).then(function () {
+      showToast('وضعیت کاربر به‌روزرسانی شد.', 'success');
+      fetchUsersList();
+    }).catch(function (err) {
+      if (err && err.message === 'UNAUTHORIZED') { handleUnauthorized(); return; }
+      showToast(err && err.message ? err.message : 'تغییر وضعیت انجام نشد.', 'error');
+    });
+  }
+
+  function deleteUserAccount(u) {
+    if (!window.confirm('آیا از حذف کامل حساب کاربری «' + (u.username || u.email) + '» مطمئن هستید؟')) return;
+    callAdminUsersFn({ action: 'delete', user_id: u.user_id }).then(function () {
+      showToast('کاربر حذف شد.', 'success');
+      fetchUsersList();
+    }).catch(function (err) {
+      if (err && err.message === 'UNAUTHORIZED') { handleUnauthorized(); return; }
+      showToast(err && err.message ? err.message : 'حذف کاربر انجام نشد.', 'error');
+    });
+  }
+
+  /* ==================== SHARED SETTINGS & STUDENT PORTAL PUBLISH ==================== */
+  function fillSharedSettingsForm() {
+    var s = loadSharedSettings();
+    document.getElementById('shared-school-name').value = s.schoolName || '';
+    document.getElementById('shared-school-short').value = s.schoolShort || '';
+    document.getElementById('shared-school-stage').value = s.schoolStage || '';
+    document.getElementById('shared-principal-name').value = s.principalName || '';
+    document.getElementById('shared-vice1').value = s.vice1 || '';
+    document.getElementById('shared-vice2').value = s.vice2 || '';
+    document.getElementById('shared-province').value = s.province || '';
+    document.getElementById('shared-district').value = s.districtName || '';
+    document.getElementById('shared-exam-title').value = s.examTitle || '';
+    document.getElementById('shared-academic-year').value = s.academicYear || '';
+    document.getElementById('shared-issue-date').value = s.issueDate || '';
+    document.getElementById('shared-attachment').value = s.attachment || 'ندارد';
+    document.getElementById('shared-gender-title').value = s.genderTitle === 'سرکار خانم / خواهر' ? 'سرکار خانم / خواهر' : 'آقای / برادر';
+    document.getElementById('shared-digit-style').value = s.digitStyle === 'en' ? 'en' : 'fa';
+    document.getElementById('shared-phone').value = s.phone || '';
+    document.getElementById('shared-postal').value = s.postalCode || '';
+    document.getElementById('shared-address').value = s.address || '';
+    document.getElementById('shared-start-seat').value = s.startSeat >= 1 ? String(s.startSeat) : '1';
+    document.getElementById('shared-end-seat').value = s.endSeat >= 1 ? String(s.endSeat) : '';
+    document.getElementById('shared-numbering-mode').value = s.numberingMode === 'global' ? 'global' : 'per-grade';
+  }
+
+  function handleSaveSharedSettings() {
+    var startS = parseInt(toEnglishDigits(document.getElementById('shared-start-seat').value), 10);
+    var endS = parseInt(toEnglishDigits(document.getElementById('shared-end-seat').value), 10);
+    var sName = document.getElementById('shared-school-name').value.trim();
+    var obj = {
+      schoolName: sName,
+      schoolShort: document.getElementById('shared-school-short').value.trim() || sName,
+      schoolStage: document.getElementById('shared-school-stage').value.trim(),
+      principalName: document.getElementById('shared-principal-name').value.trim(),
+      vice1: document.getElementById('shared-vice1').value.trim(),
+      vice2: document.getElementById('shared-vice2').value.trim(),
+      province: document.getElementById('shared-province').value.trim(),
+      districtName: document.getElementById('shared-district').value.trim(),
+      examTitle: document.getElementById('shared-exam-title').value.trim(),
+      academicYear: document.getElementById('shared-academic-year').value.trim(),
+      issueDate: document.getElementById('shared-issue-date').value.trim(),
+      attachment: document.getElementById('shared-attachment').value.trim() || 'ندارد',
+      genderTitle: document.getElementById('shared-gender-title').value,
+      digitStyle: document.getElementById('shared-digit-style').value === 'en' ? 'en' : 'fa',
+      phone: document.getElementById('shared-phone').value.trim(),
+      postalCode: document.getElementById('shared-postal').value.trim(),
+      address: document.getElementById('shared-address').value.trim(),
+      startSeat: (Number.isInteger(startS) && startS >= 1) ? startS : 1,
+      endSeat: (Number.isInteger(endS) && endS >= (Number.isInteger(startS) && startS >= 1 ? startS : 1)) ? endS : 0,
+      numberingMode: document.getElementById('shared-numbering-mode').value === 'global' ? 'global' : 'per-grade'
+    };
+    saveSharedSettingsObj(obj);
+    updateHeaderBranding();
+    syncSettingsToIframe('seating');
+    syncSettingsToIframe('schedule');
+    // Also mirror into server portal_settings silently if user has permission & server is configured
+    if (hasServerConfig() && (hasPerm('seating') || hasPerm('schedule'))) {
+      upsertPortalSettings({}).catch(function () {});
+    }
+    showToast('مشخصات کامل مدرسه ذخیره و در همه ماژول‌ها اعمال شد.', 'success');
+  }
+
+  function renderPortalStatusUI() {
+    var st = portalSettingsCache;
+    var statusEl = document.getElementById('portal-status-text');
+    var toggleBtn = document.getElementById('btn-toggle-portal');
+    var metaEl = document.getElementById('portal-meta-text');
+    statusEl.textContent = st.portal_enabled
+      ? 'وضعیت پنل دانش‌آموز: فعال (دانش‌آموزان می‌توانند با کد ملی استعلام بگیرند)'
+      : 'وضعیت پنل دانش‌آموز: غیرفعال (استعلام دانش‌آموزان بسته است)';
+    statusEl.style.color = st.portal_enabled ? '#166534' : '#991b1b';
+    toggleBtn.textContent = st.portal_enabled ? 'غیرفعال کردن پنل دانش‌آموز' : 'فعال کردن پنل دانش‌آموز';
+    var parts = [];
+    if (st.students_published_at) parts.push('آخرین انتشار دانش‌آموزان: ' + formatDateTimeFa(st.students_published_at));
+    if (st.schedule_published_at) parts.push('آخرین انتشار برنامه: ' + formatDateTimeFa(st.schedule_published_at));
+    metaEl.textContent = parts.length ? parts.join('  |  ') : 'هنوز اطلاعاتی روی سرور منتشر نشده است.';
+  }
+
+  function fetchPortalSettings() {
+    ensureValidToken().then(function () {
+      return fetch(apiBase() + '/rest/v1/portal_settings?id=eq.1&select=*', {
+        method: 'GET',
+        headers: authHeaders()
+      });
+    }).then(function (r) {
+      if (r.status === 401) throw new Error('UNAUTHORIZED');
+      if (!r.ok) return [];
+      return r.json();
+    }).then(function (rows) {
+      if (Array.isArray(rows) && rows.length > 0) portalSettingsCache = Object.assign(portalSettingsCache, rows[0]);
+      renderPortalStatusUI();
+    }).catch(function (err) {
+      if (err && err.message === 'UNAUTHORIZED') handleUnauthorized();
+    });
+  }
+
+  function upsertPortalSettings(patch) {
+    var shared = loadSharedSettings();
+    var body = Object.assign({
+      id: 1,
+      school_name: shared.schoolName || portalSettingsCache.school_name || '',
+      district_name: shared.districtName || portalSettingsCache.district_name || '',
+      exam_title: shared.examTitle || portalSettingsCache.exam_title || '',
+      digit_style: shared.digitStyle || portalSettingsCache.digit_style || 'fa',
+      portal_enabled: Boolean(portalSettingsCache.portal_enabled)
+    }, patch);
+    return ensureValidToken().then(function () {
+      return fetch(apiBase() + '/rest/v1/portal_settings?on_conflict=id', {
+        method: 'POST',
+        headers: authHeaders({ 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=representation' }),
+        body: JSON.stringify(body)
+      });
+    }).then(function (r) {
+      if (!r.ok) return formatHttpErr(r, 'به‌روزرسانی تنظیمات پنل دانش‌آموز ناموفق بود');
+      return r.json();
+    }).then(function (rows) {
+      if (Array.isArray(rows) && rows[0]) portalSettingsCache = rows[0];
+      renderPortalStatusUI();
+    });
+  }
+
+  function handlePublishSeating() {
+    var btn = document.getElementById('btn-publish-seating');
+    btn.disabled = true;
+    setPublishFeedback('', false);
+    showToast('در حال خواندن اطلاعات دانش‌آموزان از ماژول حوزه...', 'info');
+    requestModuleData('seating', 'GET_SEATING_DATA').then(function (payload) {
+      var list = Array.isArray(payload.students) ? payload.students : [];
+      var stSet = payload.settings || {};
+      var shared = loadSharedSettings();
+      var validMap = {};
+      var skipped = 0;
+      list.forEach(function (st) {
+        var nid = toEnglishDigits(String(st.nationalId || '')).replace(/\D/g, '');
+        var seat = parseInt(toEnglishDigits(st.seatNumber), 10);
+        if (nid.length === 10 && Number.isInteger(seat) && seat >= 1) {
+          validMap[nid] = {
+            national_id: nid,
+            first_name: String(st.firstName || '').trim(),
+            last_name: String(st.lastName || '').trim(),
+            grade: String(st.grade || '').trim(),
+            class_name: String(st.className || '').trim(),
+            seat_number: seat,
+            school_name: String(stSet.schoolName || shared.schoolName || '').trim(),
+            exam_title: String(stSet.examTitle || shared.examTitle || '').trim()
+          };
+        } else {
+          skipped++;
+        }
+      });
+      var records = Object.keys(validMap).map(function (k) { return validMap[k]; });
+      if (!records.length) {
+        throw new Error('هیچ دانش‌آموز صندلی‌دار با کد ملی ۱۰ رقمی در ماژول حوزه پیدا نشد.');
+      }
+      var msg = 'آیا ' + formatDigits(records.length, 'fa') + ' دانش‌آموز صندلی‌دار روی سرور منتشر شوند؟' +
+        (skipped ? ' (' + formatDigits(skipped, 'fa') + ' ردیف بدون صندلی یا با کد ملی غیر۱۰رقمی رد شد.)' : '');
+      if (!window.confirm(msg)) return null;
+
+      return ensureValidToken().then(function () {
+        var chain = Promise.resolve();
+        for (var i = 0; i < records.length; i += 100) {
+          (function (chunk) {
+            chain = chain.then(function () {
+              return fetch(apiBase() + '/rest/v1/student_exam_records?on_conflict=national_id', {
+                method: 'POST',
+                headers: authHeaders({ 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' }),
+                body: JSON.stringify(chunk)
+              }).then(function (r) {
+                if (!r.ok) return formatHttpErr(r, 'انتشار لیست دانش‌آموزان ناموفق بود');
+              });
+            });
+          })(records.slice(i, i + 100));
+        }
+        return chain;
+      }).then(function () {
+        return upsertPortalSettings({
+          school_name: String(stSet.schoolName || shared.schoolName || '').trim(),
+          district_name: String(stSet.districtName || shared.districtName || '').trim(),
+          exam_title: String(stSet.examTitle || shared.examTitle || '').trim(),
+          digit_style: stSet.digitStyle === 'en' ? 'en' : (shared.digitStyle || 'fa'),
+          students_published_at: new Date().toISOString()
+        });
+      }).then(function () {
+        var okMsg = '✓ تعداد ' + formatDigits(records.length, 'fa') + ' کارت دانش‌آموز با موفقیت روی سرور منتشر شد.' +
+          (skipped ? ' (' + formatDigits(skipped, 'fa') + ' ردیف بدون صندلی یا با کد ملی غیر۱۰رقمی رد شد.)' : '');
+        setPublishFeedback(okMsg, true);
+        showToast(okMsg, 'success');
+      });
+    }).catch(function (err) {
+      if (err && err.message === 'UNAUTHORIZED') handleUnauthorized();
+      else {
+        var m = err && err.message ? err.message : 'انتشار ناموفق بود.';
+        setPublishFeedback('خطا: ' + m, false);
+        showToast(m.split('\n')[0], 'error');
+      }
+    }).finally(function () {
+      btn.disabled = false;
+    });
+  }
+
+  function handlePublishSchedule() {
+    var btn = document.getElementById('btn-publish-schedule');
+    btn.disabled = true;
+    setPublishFeedback('', false);
+    showToast('در حال خواندن برنامه امتحانات از ماژول برنامه...', 'info');
+    requestModuleData('schedule', 'GET_SCHEDULE_DATA').then(function (payload) {
+      var exams = Array.isArray(payload.exams) ? payload.exams : [];
+      var rows = exams.filter(function (ex) {
+        return String(ex.subject || '').trim() && String(ex.date || '').trim();
+      }).map(function (ex, idx) {
+        var durRaw = toEnglishDigits(String(ex.duration == null ? '' : ex.duration)).trim();
+        var durNum = durRaw ? parseInt(durRaw, 10) : NaN;
+        var durVal = (Number.isFinite(durNum) && durNum > 0 && durNum <= 600) ? durNum : null;
+        return {
+          grade: String(ex.grade || '').trim() || 'همه پایه‌ها',
+          subject: String(ex.subject || '').trim(),
+          exam_date: String(ex.date || '').trim(),
+          weekday: String(ex.weekday || '').trim(),
+          start_time: String(ex.startTime || '').trim(),
+          end_time: String(ex.endTime || '').trim(),
+          duration: durVal,
+          sort_order: idx
+        };
+      });
+      if (!rows.length) throw new Error('هیچ امتحان دارای نام درس و تاریخ در ماژول برنامه ثبت نشده است.');
+      if (!window.confirm('برنامه قبلی روی سرور جایگزین ' + formatDigits(rows.length, 'fa') + ' جلسه امتحان جدید شود؟')) return null;
+
+      return ensureValidToken().then(function () {
+        return fetch(apiBase() + '/rest/v1/published_exam_schedules?id=not.is.null', {
+          method: 'DELETE',
+          headers: authHeaders()
+        });
+      }).then(function (rDel) {
+        if (!rDel.ok) return formatHttpErr(rDel, 'پاک‌سازی برنامه قبلی ناموفق بود');
+        return fetch(apiBase() + '/rest/v1/published_exam_schedules', {
+          method: 'POST',
+          headers: authHeaders({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }),
+          body: JSON.stringify(rows)
+        });
+      }).then(function (rIns) {
+        if (!rIns.ok) return formatHttpErr(rIns, 'انتشار برنامه جدید ناموفق بود');
+        return upsertPortalSettings({ schedule_published_at: new Date().toISOString() });
+      }).then(function () {
+        var okMsg = '✓ تعداد ' + formatDigits(rows.length, 'fa') + ' جلسه امتحان با موفقیت روی سرور منتشر شد.';
+        setPublishFeedback(okMsg, true);
+        showToast(okMsg, 'success');
+      });
+    }).catch(function (err) {
+      if (err && err.message === 'UNAUTHORIZED') handleUnauthorized();
+      else {
+        var m = err && err.message ? err.message : 'انتشار برنامه ناموفق بود.';
+        setPublishFeedback('خطا: ' + m, false);
+        showToast(m.split('\n')[0], 'error');
+      }
+    }).finally(function () {
+      btn.disabled = false;
+    });
+  }
+
+  function handleClearPortalData() {
+    if (!window.confirm('تمام اطلاعات منتشرشده دانش‌آموزان و برنامه امتحانات از سرور حذف شوند؟ (اطلاعات محلی مرورگر شما حفظ می‌شود.)')) return;
+    ensureValidToken().then(function () {
+      return Promise.all([
+        fetch(apiBase() + '/rest/v1/student_exam_records?national_id=not.is.null', { method: 'DELETE', headers: authHeaders() }),
+        fetch(apiBase() + '/rest/v1/published_exam_schedules?id=not.is.null', { method: 'DELETE', headers: authHeaders() })
+      ]);
+    }).then(function (resArr) {
+      if (resArr.some(function (r) { return r.status === 401; })) throw new Error('UNAUTHORIZED');
+      if (resArr.some(function (r) { return !r.ok; })) throw new Error('پاک‌سازی کامل انجام نشد.');
+      return upsertPortalSettings({ portal_enabled: false, students_published_at: null, schedule_published_at: null });
+    }).then(function () {
+      showToast('اطلاعات منتشرشده دانش‌آموزان از سرور پاک شد.', 'success');
+    }).catch(function (err) {
+      if (err && err.message === 'UNAUTHORIZED') handleUnauthorized();
+      else showToast(err && err.message ? err.message : 'خطا در پاک‌سازی اطلاعات سرور.', 'error');
+    });
+  }
+
+  // Suite Nav & Controls
+  document.querySelectorAll('[data-suite-tab]').forEach(function (b) {
+    b.addEventListener('click', function () { switchSuiteTab(b.dataset.suiteTab); });
+  });
+  document.getElementById('btn-sync-seating').addEventListener('click', function () {
+    syncSettingsToIframe('seating');
+    showToast('مشخصات مشترک به ماژول حوزه ارسال شد.', 'success');
+  });
+  document.getElementById('btn-sync-schedule').addEventListener('click', function () {
+    syncSettingsToIframe('schedule');
+    showToast('مشخصات مشترک به ماژول برنامه ارسال شد.', 'success');
+  });
+  document.getElementById('create-user-form').addEventListener('submit', handleCreateUserSubmit);
+  document.getElementById('btn-gen-pw').addEventListener('click', function () {
+    var inp = document.getElementById('new-user-password');
+    inp.value = generateStrongPassword();
+    inp.type = 'text';
+  });
+  document.getElementById('btn-toggle-new-pw').addEventListener('click', function () {
+    var inp = document.getElementById('new-user-password');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  });
+  document.getElementById('btn-reload-users').addEventListener('click', fetchUsersList);
+  document.getElementById('btn-save-shared-settings').addEventListener('click', handleSaveSharedSettings);
+  document.getElementById('btn-toggle-portal').addEventListener('click', function () {
+    upsertPortalSettings({ portal_enabled: !portalSettingsCache.portal_enabled }).then(function () {
+      showToast(portalSettingsCache.portal_enabled ? 'پنل دانش‌آموز فعال شد.' : 'پنل دانش‌آموز غیرفعال شد.', 'success');
+    }).catch(function (err) {
+      if (err && err.message === 'UNAUTHORIZED') handleUnauthorized();
+      else showToast(err && err.message ? err.message : 'خطا در تغییر وضعیت.', 'error');
+    });
+  });
+  document.getElementById('btn-publish-seating').addEventListener('click', handlePublishSeating);
+  document.getElementById('btn-publish-schedule').addEventListener('click', handlePublishSchedule);
+  document.getElementById('btn-clear-portal-data').addEventListener('click', handleClearPortalData);
+
+  // postMessage listener for isolated child modules
+  window.addEventListener('message', function (ev) {
+    var d = ev.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 'MODULE_READY' && (d.module === 'seating' || d.module === 'schedule')) {
+      if (!isTrustedChildFrame(ev, d.module)) return;
+      loadedIframes[d.module] = true;
+      var s = loadSharedSettings();
+      if (s.schoolName || s.principalName || s.districtName || s.examTitle || s.province || s.academicYear) {
+        syncSettingsToIframe(d.module);
+      }
+    } else if (d.type === 'SHARED_SETTINGS_UPDATED' && (d.module === 'seating' || d.module === 'schedule')) {
+      if (!isTrustedChildFrame(ev, d.module)) return;
+      if (d.settings && typeof d.settings === 'object') {
+        applyIncomingSharedUpdate(d.settings, d.module);
+      }
+    } else if (d.type === 'SEATING_DATA' && isTrustedChildFrame(ev, 'seating')) {
+      var cbS = pendingBridgeRequests[d.requestId];
+      if (cbS) { delete pendingBridgeRequests[d.requestId]; cbS.resolve(d); }
+    } else if (d.type === 'SCHEDULE_DATA' && isTrustedChildFrame(ev, 'schedule')) {
+      var cbC = pendingBridgeRequests[d.requestId];
+      if (cbC) { delete pendingBridgeRequests[d.requestId]; cbC.resolve(d); }
+    }
+  });
+
+  // Boot: ensure unified shared settings are merged once from any existing module data
+  saveSharedSettingsObj(loadSharedSettings());
+  session = loadSession();
+  if (session && hasServerConfig() && !isSecretKeyConfigured()) {
+    fetchCallerProfile().then(function () {
+      showDashboardView();
+      if (hasPerm('exams')) fetchExams();
+    }).catch(function () {
+      handleUnauthorized('');
+    });
+  } else {
+    if (session) saveSession(null);
+    showLoginView('');
+  }
+})();
+</script>
+</body>
+</html>
